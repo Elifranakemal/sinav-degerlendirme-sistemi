@@ -15,6 +15,9 @@ public record AiKeyAnswer(int QuestionNo, string Answer, string Note);
 /// <summary>Başarı verisine dayalı iyileştirme önerisi; dayandığı soru (Booklet + QuestionNo) ve/veya ÖÇ (OutcomeNo), yoksa 0.</summary>
 public record AiImprovement(string Booklet, int QuestionNo, int OutcomeNo, string Suggestion);
 
+/// <summary>Kitapçık <paramref name="Booklet"/> sorusu <paramref name="QuestionNo"/>, temel kitapçığın <paramref name="BaseQuestionNo"/> numaralı sorusuyla aynı (0: karşılığı yok).</summary>
+public record AiBookletMatch(string Booklet, int QuestionNo, int BaseQuestionNo);
+
 /// <summary>Çağrıların token kullanımı (Gemini usageMetadata); düşünme tokenları da çıkış gibi ücretlendirilir.</summary>
 public record AiUsage(int Input, int Output, int Thinking)
 {
@@ -51,6 +54,12 @@ public interface IExamAi
 
     /// <summary>Anonim istatistik + öğretim elemanının notundan sınavın kendisini (ölçme aracı olarak) değerlendiren kısa metin.</summary>
     Task<(string Model, string Text)> EvaluateExamAsync(string examStatistics, string teacherNote);
+
+    /// <summary>
+    /// Kitapçık kağıtlarını karşılaştırır; ilk kağıt temeldir. Diğer kitapçıkların her sorusu için temeldeki aynı sorunun numarası
+    /// (şık ya da soru sırası farklı olabilir), temelde karşılığı yoksa 0.
+    /// </summary>
+    Task<(string Model, List<AiBookletMatch> Matches)> MatchBookletsAsync(IReadOnlyList<(string Booklet, string ContentType, byte[] Data)> papers);
 
     /// <summary>Son okumadan bu yana başarılı çağrıların toplam token kullanımı; okununca sıfırlanır (denetim kaydına yazılır).</summary>
     AiUsage TakeUsage();
@@ -130,6 +139,18 @@ public class GeminiExamAi(HttpClient http, IConfiguration config) : IExamAi
         booklet = new { type = "STRING" }, questionNo = new { type = "INTEGER" }, outcomeNo = new { type = "INTEGER" }, suggestion = new { type = "STRING" },
     }, ["booklet", "questionNo", "outcomeNo", "suggestion"]), "suggestions");
 
+    const string BookletInstructions = """
+        Sana aynı sınavın farklı kitapçıklarının soru kağıtları sırayla verildi; ilki temel kitapçıktır.
+        Temel dışındaki her kitapçığın her sorusu için temel kitapçıkta AYNI soruyu bul: soru kökü ve içeriği (şekil, tablo, grafik dahil) aynıysa
+        aynı sorudur; soru sırası, şık sırası ya da küçük yazım farkı farklılık sayılmaz. Sayısal değerleri ya da istenen şey değişmişse farklı sorudur.
+        Her soru için baseQuestionNo'ya temeldeki numarayı, karşılığı yoksa 0 yaz. Yalnız kağıtlarda gerçekten bulunan soru numaralarını kullan, tahmin etme.
+        """;
+
+    static readonly object BookletSchema = ListOf(Obj(new
+    {
+        booklet = new { type = "STRING" }, questionNo = new { type = "INTEGER" }, baseQuestionNo = new { type = "INTEGER" },
+    }, ["booklet", "questionNo", "baseQuestionNo"]), "matches");
+
     static readonly object EvaluationSchema = Obj(new { evaluation = new { type = "STRING" } }, ["evaluation"]);
 
     static readonly JsonSerializerOptions Web = new(JsonSerializerDefaults.Web);
@@ -160,6 +181,13 @@ public class GeminiExamAi(HttpClient http, IConfiguration config) : IExamAi
     {
         var (model, r) = Parse<ImprovementResult>(await AskAsync(null, null, $"{ImprovementInstructions}\n{examStatistics}", ImprovementSchema), Model);
         return (model, r?.Suggestions ?? []);
+    }
+
+    public async Task<(string Model, List<AiBookletMatch> Matches)> MatchBookletsAsync(IReadOnlyList<(string Booklet, string ContentType, byte[] Data)> papers)
+    {
+        var docs = papers.Select((p, i) => ((string?)$"Kitapçık {p.Booklet} soru kağıdı{(i == 0 ? " (temel)" : "")}:", p.ContentType, p.Data)).ToList();
+        var (model, r) = Parse<BookletResult>(await AskAsync(docs, $"{BookletInstructions}\nTemel kitapçık: {papers[0].Booklet}", BookletSchema), Model);
+        return (model, r?.Matches ?? []);
     }
 
     public async Task<(string Model, string Text)> EvaluateExamAsync(string examStatistics, string teacherNote)
@@ -194,12 +222,21 @@ public class GeminiExamAi(HttpClient http, IConfiguration config) : IExamAi
     /// Geçici hatada (kota, yoğunluk, ağ) bekleyip yeniden dener, sonra yedek modele geçer; kalıcı hatada hemen durur.
     /// Dönen yanıttaki modelVersion hangi modelin cevap verdiğini söyler.
     /// </summary>
-    async Task<string> AskAsync(string? contentType, byte[]? document, string prompt, object schema, string? model = null)
+    Task<string> AskAsync(string? contentType, byte[]? document, string prompt, object schema, string? model = null) =>
+        AskAsync(document is null ? [] : [(null, contentType!, document)], prompt, schema, model);
+
+    /// <summary>Belgeler sırayla, her biri <c>Label</c> verilmişse önünde bir başlık metniyle gönderilir.</summary>
+    async Task<string> AskAsync(IReadOnlyList<(string? Label, string ContentType, byte[] Data)> documents, string prompt, object schema, string? model = null)
     {
         var key = Environment.GetEnvironmentVariable("GEMINI_API_KEY");
         if (string.IsNullOrWhiteSpace(key))
             throw new AppException(StatusCodes.Status503ServiceUnavailable, "Yapay zekâ anahtarı tanımlı değil: sunucuda GEMINI_API_KEY ayarlanmalı.");
-        var parts = document is null ? [] : PaperParts.For(contentType!, document).Parts.Cast<object>().ToList();
+        var parts = new List<object>();
+        foreach (var d in documents)
+        {
+            if (d.Label is not null) parts.Add(new { text = d.Label });
+            parts.AddRange(PaperParts.For(d.ContentType, d.Data).Parts);
+        }
         parts.Add(new { text = prompt });
         var body = new
         {
@@ -264,4 +301,5 @@ public class GeminiExamAi(HttpClient http, IConfiguration config) : IExamAi
     public record KeyResult(List<AiKeyAnswer> Answers);
     public record ImprovementResult(List<AiImprovement> Suggestions);
     public record EvaluationResult(string Evaluation);
+    public record BookletResult(List<AiBookletMatch> Matches);
 }

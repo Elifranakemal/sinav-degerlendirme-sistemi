@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ChevronLeft, ListPlus, Sparkles, Trash2, X } from 'lucide-react'
+import { ChevronLeft, GitCompare, ListPlus, Sparkles, Trash2, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { api, type CourseDetail, type Outcome, type OutcomeSuggestion } from '../../api'
+import { api, type BookletMatch, type CourseDetail, type Outcome, type OutcomeSuggestion } from '../../api'
 import OutcomePicker, { type OutcomeOption } from '../../components/OutcomePicker'
 import PaperDrawer from '../../components/PaperDrawer'
 import PaperViewer from '../../components/PaperViewer'
@@ -76,6 +76,29 @@ export default function OutcomesStep({ exam, next, back }: StepProps) {
       setNotes((n) => ({ ...n, [r.booklet]: Object.fromEntries(r.notes.map((x) => [x.questionNo, { summary: x.summary, reason: x.reason }])) }))
       setAiWarnings((w) => ({ ...w, [r.booklet]: r.warnings }))
   }
+
+  // Kitapçık karşılaştırma: aynı sorular soru bankasında tek soru olur ve temeldeki eşiyle aynı ÖÇ'leri ölçer (temelde işaret yoksa dokunulmaz).
+  const [match, setMatch] = useState<BookletMatch | null>(null)
+  const compare = useMutation({
+    mutationFn: () => api.post<BookletMatch>(`/exams/${exam.id}/booklet-match`),
+    onSuccess: (m) => {
+      setMatch(m)
+      const sync = (set: Set<string>) => {
+        const next = new Set(set)
+        for (const p of m.pairs.filter((p) => p.baseNo > 0)) {
+          const base = [...set].filter((k) => k.startsWith(`${m.baseBooklet}:${p.baseNo}:`))
+          if (base.length === 0) continue
+          for (const k of [...next].filter((k) => k.startsWith(`${p.booklet}:${p.no}:`))) next.delete(k)
+          for (const k of base) next.add(linkKey(p.booklet, p.no, outcomeOf(k)))
+        }
+        return next
+      }
+      setLinks(sync)
+      setUncertain(sync)
+    },
+    onError: (e) => setError(errorMessage(e)),
+  })
+  const twinOf = (b: string, no: number) => match?.pairs.find((p) => p.booklet === b && p.no === no)
 
   // Sorumlu öğretim elemanı çıktıyı dersten tamamen siler (tüm sınavlardaki eşleşmeleriyle); X yalnız bu sınavdan çıkarır.
   const deleteOutcome = useMutation({
@@ -207,6 +230,13 @@ export default function OutcomesStep({ exam, next, back }: StepProps) {
                 <Sparkles className="size-4" /> {suggest.isPending ? 'Kağıt inceleniyor…' : 'Yapay Zeka ile Eşleştir'}
               </Button>
             </span>
+            {exam.documents.length > 1 && (
+              <span title="Kitapçık kağıtları Google Gemini'ye gönderilir; aynı sorular soru bankasında tek soru olarak kaydedilir.">
+                <Button variant="secondary" onClick={() => compare.mutate()} loading={compare.isPending}>
+                  <GitCompare className="size-4" /> {compare.isPending ? 'Kitapçıklar karşılaştırılıyor…' : 'Kitapçıkları Karşılaştır'}
+                </Button>
+              </span>
+            )}
             {booklets.length > 1 &&
               booklets.map((b) => {
                 const missing = unmappedIn(b).length
@@ -219,6 +249,15 @@ export default function OutcomesStep({ exam, next, back }: StepProps) {
               })}
           </div>
         </div>
+
+        {match && (
+          <Alert kind="info">
+            {match.summary.map((t) => (
+              <div key={t}>{t}</div>
+            ))}
+            <div className="mt-1 text-xs text-gray-500">Aynı sorular soru bankasında tek soru olarak, geçtiği kitapçıklarla kaydedildi · {match.model}</div>
+          </Alert>
+        )}
 
         {shown.length === 0 ? (
           <p className="rounded-xl border border-dashed border-gray-300 py-8 text-center text-sm text-gray-500">
@@ -233,6 +272,11 @@ export default function OutcomesStep({ exam, next, back }: StepProps) {
                   {questions.map((q) => (
                     <th key={q.no} className="w-10 px-1 py-2 text-center font-semibold" title={bookletNotes[q.no] ? `Soru ${q.no}: ${bookletNotes[q.no].summary}\n${bookletNotes[q.no].reason}` : `Soru ${q.no}`}>
                       {q.no}
+                      {twinOf(booklet, q.no) && (
+                        <span className={`block text-[10px] font-normal ${twinOf(booklet, q.no)!.baseNo ? 'text-violet-600' : 'text-amber-600'}`}>
+                          {twinOf(booklet, q.no)!.baseNo ? `=${match!.baseBooklet}${twinOf(booklet, q.no)!.baseNo}` : 'yeni'}
+                        </span>
+                      )}
                     </th>
                   ))}
                 </tr>

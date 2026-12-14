@@ -182,9 +182,9 @@ function ExamDocumentBox({ exam }: { exam: ExamDetail }) {
   const target = useRef('A')
   const [busy, setBusy] = useState('')
   const [error, setError] = useState('')
-  // Açık uçluda tek kağıt; diğerlerinde A ve B, daha fazlası sınavda o kitapçık varsa.
+  // Yalnız A; diğer kitapçıklar sınavda o kitapçık varsa (anahtarı ya da kağıdı) ya da hoca "Kitapçık Ekle" derse görünür.
   const used = new Set([...exam.documents.map((d) => d.booklet), ...exam.answerKeys.map((k) => k.booklet)])
-  const [extra, setExtra] = useState(2) // hoca "Kitapçık Ekle" ile F'ye kadar istediği kadar açar
+  const [extra, setExtra] = useState(1) // hoca "Kitapçık Ekle" ile F'ye kadar istediği kadar açar
   const slots = BOOKLET_LETTERS.filter((l, i) => i < extra || used.has(l))
   // Tek kağıt yüklendiyse otomatik A sayılır: ilk boş kitapçık yuvası A'dır.
 

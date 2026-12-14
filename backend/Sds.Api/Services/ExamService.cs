@@ -301,6 +301,9 @@ public class ExamService(AppDbContext db, AccessService access, AuditService aud
         var q = e.Questions.FirstOrDefault(x => x.Booklet == booklet.Trim().ToUpperInvariant() && x.No == no) ?? throw AppException.NotFound("Soru bulunamadı.");
         var c = string.IsNullOrWhiteSpace(code) ? null : code.Trim().ToUpperInvariant();
         if (c?.Length > 40) throw AppException.BadRequest("Soru kodu en çok 40 karakter olabilir.");
+        // Kitapçıklarda aynı soru tek kod taşır: kodu değişince bu sınavdaki eşleri de değişir.
+        var old = q.BankCode;
+        foreach (var twin in e.Questions.Where(x => old is not null && x.BankCode == old).ToList()) twin.BankCode = c;
         q.BankCode = c;
         await db.SaveChangesAsync();
     }
@@ -933,6 +936,64 @@ public class ExamService(AppDbContext db, AccessService access, AuditService aud
     /// çıktıları ve (sorumluysa) Bologna'da olup derse eklenmemiş çıktılardır; önerilen Bologna çıktısı derse eklenir.
     /// Eşleşmeleri kaydetmez. İlk turun önerisi saklanır: onaylanınca sonraki isteme örnek olur, uyum paneli isabeti ölçer.
     /// </summary>
+    /// <summary>
+    /// Kitapçık kağıtlarını yapay zekâyla karşılaştırır (temel: alfabetik ilk kitapçık). Aynı soru (sırası ya da şıkları değişmiş olsa da)
+    /// soru bankasında tek soru sayılsın diye ortak koda bağlanır; diğer kitapçıkta ÖÇ eşleşmesi boş olan soru temeldekini alır.
+    /// Farklı sorulara dokunulmaz.
+    /// </summary>
+    public async Task<BookletMatchDto> MatchBookletsAsync(int id)
+    {
+        var e = await LoadAsync(id, forEdit: true);
+        var docs = await db.ExamDocuments.Where(d => d.ExamId == e.Id).OrderBy(d => d.Booklet).ToListAsync();
+        if (docs.Count < 2) throw AppException.BadRequest("Karşılaştırmak için en az iki kitapçığın soru kağıdını yükleyin.");
+        var basis = docs[0].Booklet;
+        var (model, raw) = await ai.MatchBookletsAsync(docs.Select(d => (d.Booklet, d.ContentType, d.Data)).ToList());
+        ExamQuestion? Q(string b, int no) => e.Questions.FirstOrDefault(q => q.Booklet == b && q.No == no);
+
+        var pairs = new List<BookletPairDto>();
+        var summary = new List<string>();
+        foreach (var b in docs.Skip(1).Select(d => d.Booklet))
+        {
+            // Model sistemde olmayan soru ya da aynı temel soruyu iki kez verirse o eşleşme atılır.
+            var mine = raw.Where(m => m.Booklet.Trim().ToUpperInvariant() == b && Q(b, m.QuestionNo) is not null)
+                .DistinctBy(m => m.QuestionNo).ToList();
+            var used = new HashSet<int>();
+            foreach (var q in e.QuestionsOf(b))
+            {
+                var m = mine.FirstOrDefault(x => x.QuestionNo == q.No);
+                var baseNo = m is not null && Q(basis, m.BaseQuestionNo) is not null && used.Add(m.BaseQuestionNo) ? m.BaseQuestionNo : 0;
+                pairs.Add(new BookletPairDto(b, q.No, baseNo));
+            }
+            var same = pairs.Where(p => p.Booklet == b && p.BaseNo > 0).ToList();
+            var other = pairs.Where(p => p.Booklet == b && p.BaseNo == 0).Select(p => p.No).ToList();
+            var order = same.All(p => p.No == p.BaseNo) ? "aynı sırada" : "sırası farklı";
+            summary.Add(other.Count == 0
+                ? $"Kitapçık {b}: {same.Count} sorunun tamamı {basis} ile aynı ({order})."
+                : same.Count == 0
+                    ? $"Kitapçık {b}: soruların hiçbiri {basis} ile aynı değil; ayrı sorular olarak kaydedildi."
+                    : $"Kitapçık {b}: {same.Count} soru {basis} ile aynı ({order}); farklı soru: {string.Join(", ", other.Select(n => $"{b}-{n}"))}.");
+
+            foreach (var p in same)
+            {
+                var a = Q(basis, p.BaseNo)!;
+                var q = Q(b, p.No)!;
+                a.BankCode ??= $"{e.Course.Code}-{e.Course.AcademicYear[..4]}{ExcelExport.ExamTypeName(e.Type)[0]}-{basis}{a.No:00}".ToUpperInvariant();
+                if (q.BankCode is null) q.BankCode = a.BankCode;
+                else if (q.BankCode != a.BankCode) summary.Add($"{b}-{q.No} sorusunun kendi kodu ({q.BankCode}) olduğu için {basis}-{a.No} ile birleştirilmedi.");
+                // Aynı soru aynı çıktıları ölçer: eşin ÖÇ'leri temeldekiyle eşitlenir (temelde hiç yoksa dokunulmaz).
+                var baseLinks = e.QuestionOutcomes.Where(o => o.Booklet == basis && o.QuestionNo == a.No).Select(o => o.LearningOutcomeId).ToList();
+                if (baseLinks.Count > 0)
+                {
+                    e.QuestionOutcomes.RemoveAll(o => o.Booklet == b && o.QuestionNo == q.No);
+                    e.QuestionOutcomes.AddRange(baseLinks.Select(id => new QuestionOutcome { Booklet = b, QuestionNo = q.No, LearningOutcomeId = id }));
+                }
+            }
+        }
+        await Log(e, "Kitapçıklar karşılaştırıldı", string.Join(", ", docs.Select(d => d.Booklet)), null, $"{model}: {string.Join(" ", summary)} · {ai.TakeUsage()}");
+        await db.SaveChangesAsync();
+        return new BookletMatchDto(basis, summary, pairs, model);
+    }
+
     public async Task<OutcomeSuggestionDto> SuggestOutcomesAsync(int id, string booklet)
     {
         var e = await LoadAsync(id, forEdit: true);

@@ -187,6 +187,10 @@ public class ExamsController(ExamService exams) : ControllerBase
     // ---------- Adım 5 ----------
 
     /// <summary>Yapay zekâ: soru kağıdından soru–ÖÇ eşleştirme önerisi (kaydetmez).</summary>
+    /// <summary>Yapay zekâ: kitapçık kağıtlarını karşılaştırır; aynı sorular ortak soru bankası koduna bağlanır.</summary>
+    [HttpPost("booklet-match")]
+    public Task<BookletMatchDto> MatchBooklets(int id) => exams.MatchBookletsAsync(id);
+
     [HttpPost("outcome-suggestions")]
     public Task<OutcomeSuggestionDto> SuggestOutcomes(int id, SuggestOutcomesRequest req) => exams.SuggestOutcomesAsync(id, req.Booklet);
 

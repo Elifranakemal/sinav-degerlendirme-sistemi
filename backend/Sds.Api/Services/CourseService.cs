@@ -418,9 +418,20 @@ public class CourseService(AppDbContext db, AccessService access, AuditService a
             foreach (var e in c.Exams.Where(e => e.IsCompleted && AccessService.CanSeeAnalysis(me, e)).OrderBy(e => e.Type).ThenBy(e => e.CreatedAt))
             {
                 var r = ReportBuilder.Build(e, g.PassThreshold, g.OutcomeTarget);
-                rows.AddRange(r.Questions.Select(q => new BankQuestionDto(e.Id, c.AcademicYear, e.Type, q.Booklet, q.No,
-                    e.Questions.FirstOrDefault(x => x.Booklet == q.Booklet && x.No == q.No)?.BankCode, q.Points, q.SuccessRate, q.Discrimination,
-                    string.Join(", ", r.Outcomes.Where(o => o.QuestionNos.GetValueOrDefault(q.Booklet)?.Contains(q.No) == true).Select(o => $"ÖÇ{o.OrderNo}")), canEdit)));
+                string? Code(QuestionStatDto q) => e.Questions.FirstOrDefault(x => x.Booklet == q.Booklet && x.No == q.No)?.BankCode;
+                // Kitapçıklardaki aynı soru (aynı kod) tek satır: başarı ve ayırt edicilik kitapçıkların öğrenci sayısıyla ağırlıklı.
+                foreach (var grp in r.Questions.GroupBy(q => Code(q) ?? $" {q.Booklet}{q.No}"))
+                {
+                    var qs = grp.OrderBy(q => q.Booklet).ToList();
+                    var q = qs[0];
+                    var n = qs.Sum(x => x.StudentCount);
+                    decimal Avg(Func<QuestionStatDto, decimal> f) => n == 0 ? f(q) : Math.Round(qs.Sum(x => f(x) * x.StudentCount) / n, 2);
+                    var disc = qs.All(x => x.Discrimination is not null) ? Avg(x => x.Discrimination!.Value) : q.Discrimination;
+                    var outcomes = qs.SelectMany(x => r.Outcomes.Where(o => o.QuestionNos.GetValueOrDefault(x.Booklet)?.Contains(x.No) == true))
+                        .DistinctBy(o => o.OrderNo).OrderBy(o => o.OrderNo).Select(o => $"ÖÇ{o.OrderNo}");
+                    rows.Add(new BankQuestionDto(e.Id, c.AcademicYear, e.Type, q.Booklet, q.No, Code(q), q.Points, Avg(x => x.SuccessRate), disc,
+                        string.Join(", ", outcomes), canEdit, string.Join(" · ", qs.Select(x => $"{x.Booklet}-{x.No}"))));
+                }
             }
         }
         return rows;

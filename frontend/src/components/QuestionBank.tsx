@@ -119,7 +119,7 @@ export function QuestionBank({ courseId }: { courseId: number }) {
                 <table className="w-full text-sm">
                   <thead className="sticky top-0 bg-gray-50 text-left">
                     <tr>
-                      {['Kod', 'Yıl', 'Sınav', 'Kitapçık', 'Soru', 'Puan', 'Başarı (%)', 'Ayırt edicilik', 'Öğrenme çıktısı'].map((h) => (
+                      {['Kod', 'Yıl', 'Sınav', 'Kitapçık · Soru', 'Puan', 'Başarı (%)', 'Ayırt edicilik', 'Öğrenme çıktısı'].map((h) => (
                         <th key={h} className="px-3 py-2">
                           {h}
                         </th>
@@ -139,8 +139,7 @@ export function QuestionBank({ courseId }: { courseId: number }) {
                         </td>
                         <td className="px-3 py-2">{q.academicYear}</td>
                         <td className="px-3 py-2">{examTypeLabel[q.type]}</td>
-                        <td className="px-3 py-2">{q.booklet}</td>
-                        <td className="px-3 py-2">{q.no}</td>
+                        <td className="px-3 py-2 whitespace-nowrap">{q.places || `${q.booklet}-${q.no}`}</td>
                         <td className="px-3 py-2">{fmt(q.points)}</td>
                         <td className="px-3 py-2 font-semibold">%{fmt(q.successRate)}</td>
                         <td className="px-3 py-2">{q.discrimination === null ? '-' : fmt(q.discrimination, 2)}</td>

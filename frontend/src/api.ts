@@ -512,6 +512,16 @@ export interface BankQuestion {
   successRate: number
   discrimination: number | null
   outcomes: string
+  /** Sınavda geçtiği kitapçık ve soru numaraları: kitapçıklardaki aynı soru tek satır (ör. "A-5 · B-3"). */
+  places: string
+}
+
+/** Kitapçık karşılaştırması: baseNo 0 ise soru temel kitapçıkta yok (farklı soru). */
+export interface BookletMatch {
+  baseBooklet: string
+  summary: string[]
+  pairs: { booklet: string; no: number; baseNo: number }[]
+  model: string
 }
 
 export interface TermRow {

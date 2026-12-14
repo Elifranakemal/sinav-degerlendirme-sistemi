@@ -881,6 +881,46 @@ public sealed class ServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task Booklet_match_links_same_questions_once_in_bank_and_copies_outcomes()
+    {
+        var i1 = As("i1");
+        var course = courses["i1"].Id;
+        var oc = (await i1.Courses.AddOutcomeAsync(course, new CreateOutcomeRequest("Çıktı"))).Id;
+        var exam = await i1.Courses.CreateExamAsync(course, new CreateExamRequest(ExamType.Midterm, ExamFormat.MultipleChoice));
+        // A: 3 soru; B: A'nın 3. ve 1. sorusu yer değiştirmiş + bir yeni soru (B-2).
+        await i1.Exams.UploadAsync(exam.Id,
+            new[] { new UploadedOptic("a.txt", Text("CEVAP ANAHTARI          ABC\nALIVELI      V233301001 ABC\n"), "A"),
+                    new UploadedOptic("b.txt", Text("CEVAP ANAHTARI          CDA\nCANOZTURK    V233301003 CDB\n"), "B") },
+            new[] { new UploadedFile("l.xlsx", ClassList(("233301001", "Ali Veli"), ("233301003", "Can Öztürk"))) });
+        Assert.Equal(400, await StatusOf(() => i1.Exams.MatchBookletsAsync(exam.Id))); // kağıt yokken karşılaştırılamaz
+        await i1.Exams.SaveDocumentAsync(exam.Id, new UploadedFile("a.pdf", Text("%PDF-a")));
+        await i1.Exams.SaveDocumentAsync(exam.Id, new UploadedFile("b.pdf", Text("%PDF-b")), "B");
+        await i1.Exams.SaveQuestionOutcomesAsync(exam.Id, new SaveQuestionOutcomesRequest([new("A", 1, oc), new("A", 3, oc)]));
+
+        ai.NextBooklets = [new("B", 1, 3), new("B", 2, 0), new("B", 3, 1), new("B", 9, 2), new("C", 1, 1)]; // B-9 ve C sistemde yok
+        var m = await i1.Exams.MatchBookletsAsync(exam.Id);
+        Assert.Equal("A", m.BaseBooklet);
+        Assert.Equal([("B", 1, 3), ("B", 2, 0), ("B", 3, 1)], m.Pairs.Select(p => (p.Booklet, p.No, p.BaseNo)));
+        Assert.Contains("2 soru A ile aynı (sırası farklı); farklı soru: B-2", Assert.Single(m.Summary));
+
+        var qs = (await i1.Exams.GetAsync(exam.Id)).Questions.ToDictionary(q => $"{q.Booklet}{q.No}");
+        var detail = await As("admin").Db.ExamQuestions.Where(q => q.ExamId == exam.Id).ToDictionaryAsync(q => $"{q.Booklet}{q.No}", q => q.BankCode);
+        Assert.Equal(detail["A3"], detail["B1"]);
+        Assert.Equal(detail["A1"], detail["B3"]);
+        Assert.Null(detail["B2"]); // farklı soru kendi başına kalır
+        // B'nin ÖÇ eşleşmesi boştu: A'daki eşinden geldi.
+        var links = await As("admin").Db.QuestionOutcomes.Where(o => o.ExamId == exam.Id && o.Booklet == "B").Select(o => o.QuestionNo).OrderBy(n => n).ToListAsync();
+        Assert.Equal([1, 3], links);
+
+        // Soru bankası: eş sorular tek satır ve geçtiği kitapçıklar yazılı; kodu değişince eşi de değişir.
+        await i1.Exams.SaveQuestionOutcomesAsync(exam.Id, new SaveQuestionOutcomesRequest([new("A", 1, oc), new("A", 3, oc), new("B", 1, oc), new("B", 3, oc)]));
+        var bank = (await i1.Courses.QuestionBankAsync(course)).Where(b => b.ExamId == exam.Id).ToList();
+        Assert.Equal(["A-1 · B-3", "A-2", "A-3 · B-1", "B-2"], bank.Select(b => b.Places).Order());
+        await i1.Exams.SetQuestionCodeAsync(exam.Id, "A", 1, "giris-01");
+        Assert.Equal("GIRIS-01", (await As("admin").Db.ExamQuestions.SingleAsync(q => q.ExamId == exam.Id && q.Booklet == "B" && q.No == 3)).BankCode);
+    }
+
+    [Fact]
     public async Task Head_who_also_teaches_switches_between_head_and_instructor_panels()
     {
         var head = users["head1"].Id;
@@ -2570,6 +2610,10 @@ public class FakeExamAi : IExamAi
         return Task.FromResult(("sahte-model", NextImprovements));
     }
     public AiUsage TakeUsage() => new(100, 20, 5);
+    public List<AiBookletMatch> NextBooklets = [];
+
+    public Task<(string Model, List<AiBookletMatch> Matches)> MatchBookletsAsync(IReadOnlyList<(string Booklet, string ContentType, byte[] Data)> papers) =>
+        Task.FromResult(("sahte-model", NextBooklets));
     public string NextEvaluation = "Sınav dengeli.";
     public string LastNote = "";
 

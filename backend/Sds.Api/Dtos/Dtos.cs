@@ -176,8 +176,11 @@ public record ReportHeaderDto(string AcademicYear, string Season, string Faculty
 public record ExemplarDto(string Level, int StudentId, string StudentNo, string FullName, decimal Score);
 /// <summary>Soru bankası satırı: aynı ders kodunun görünür yıllardaki tamamlanmış sınavlarının bir sorusu ve başarısı.</summary>
 public record BankQuestionDto(int ExamId, string AcademicYear, ExamType Type, string Booklet, int No, string? Code, decimal Points, decimal SuccessRate,
-    decimal? Discrimination, string Outcomes, bool CanEdit);
+    decimal? Discrimination, string Outcomes, bool CanEdit, string Places = "");
 public record SetQuestionCodeRequest(string? Code);
+/// <param name="BaseNo">Temel kitapçıktaki aynı soru; 0: bu soru temelde yok (farklı soru).</param>
+public record BookletPairDto(string Booklet, int No, int BaseNo);
+public record BookletMatchDto(string BaseBooklet, List<string> Summary, List<BookletPairDto> Pairs, string Model);
 
 public record TermRowDto(string StudentNo, string FullName, decimal? Midterm, decimal? Final, decimal? Makeup, decimal? Average, string Letter, bool Passed, bool Conditional,
     Dictionary<int, decimal>? OutcomeRates = null, bool MakeupIgnored = false);
