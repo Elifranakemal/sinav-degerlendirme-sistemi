@@ -1,0 +1,68 @@
+CEVAP ANAHTARI           ACABBEEDAEEDACAAECEEDECDEA                                                                               
+UMUTKILIÇ      F213301001AEBDEBBBCCABAEDE BCCDBBDBC                                                                           A101
+GİZEMYILMAZ    F213301002AAACCBEBEEDDDDCAEDBEDEBDEA                                                                           A101
+ALİAVCI        F213301003ABBDACDCCAEBACAAAEAECABDEE                                                                           A101
+EBRUDOĞAN      F213301004ADDBBACDAEEDEACE  AEEEBCEA                                                                           A101
+ZEYNEPSARI     F213301005A ECCD  BEEADCA DB EEBEDEA                                                                           A101
+PINARKILIÇ     F213301006ACCCDECCAEEDACAEBCAEEABDEA                                                                           A101
+NAZLIYILMAZ    F213301007AECCDBBBCEADAAB  CBCEECDEE                                                                           A101
+YUSUFGÜNEŞ     F213301008ADA BCEECEEDADCAE ECDECDAA                                                                           A101
+PINARÖZDEMİR   F213301009AAECDEAAEDEDABEBEECEABEBBA                                                                           A101
+BÜŞRAKAYA      F213301010ABDAADCCEDEEBDADBBDEDEBAEA                                                                           A101
+PINARKILIÇ     F213301011AC BCAEBDEE ADACECDBDEBDDA                                                                           A101
+GÜLDOĞAN       F213301013AAADDCBACEEDACDAEAADBEEBAA                                                                           A101
+ECEGÜNEŞ       F213301014AACDBEEBAEEDACAABDEE CCDEA                                                                           A101
+PINARUÇAR      F213301015ACABBEBADAEDACAAE EEDCCDEA                                                                           A101
+EMREBULUT      F213301016ACBBDEEBDEEDACAADAECDED AA                                                                           A101
+MEHMETBULUT    F213301017ABDEACBABCEBCCBCECECDBDCEA                                                                           A101
+SELİNKORKMAZ   F213301018AABEEDACCEDAE DCBCDECCADEA                                                                           A101
+CANYILMAZ      F213301019ADECBCEAEECCBCEABCEADAADEA                                                                           A101
+HAKANYILDIZ    F213301020ABADAAEAAADADBBBCBB DACDED                                                                           A101
+OĞUZARSLAN     F213301021ABCCECBDB EBDCDDEEE DDCDAB                                                                           A101
+PINARKOÇ       F213301022ACB BCABABEAAB EECAEDECDCA                                                                           A101
+SELİNÖZTÜRK    F213301023ABDCAECE EEDCCDAECEEDACDDA                                                                           A101
+LEYLATEKİN     F213301024ADCAAC BEEECADDAEAEEDACDEA                                                                           A101
+GİZEMPOLAT     F213301025ACCCDECDAECDA ACDCEEDECCEA                                                                           A101
+HAKANŞAHİN     F213301027ADAAAAEEBAEBC  BCCECECDCEA                                                                           A101
+GİZEMÖZDEMİR   F213301028AD CCEBECEEDACACCCBBDECDED                                                                           A101
+SUDEPOLAT      F213301029ACD BEABBEEDACAAECBEDECDEA                                                                           A101
+HAKANSARI      F213301030AACEDBEDEEDDCCBCCDCEDDECED                                                                           A101
+EMREYILMAZ     F213301031ACDDEECBAEEEADCAEDBDD CCEA                                                                           A101
+GÜLÇETİN       F213301032ADACBBEDBEED CECADE EECBED                                                                           A101
+BARIŞYILDIZ    F213301033ACADBEEDAEDDAAAAECEEDECDDE                                                                           A101
+EBRUKURT       F213301034ACABAEEDAEEDAAAEE EEDCCBAE                                                                           A101
+SELİNKORKMAZ   F213301035ADCADBBACDECAB EEBBDBDCDBC                                                                           A101
+BARIŞÖZTÜRK    F213301036ADCCBCEDDECDACDABBDBBECDEA                                                                           A101
+ECEÇELİK       F213301037AAABBAAC EEDADDBADAEDEB EA                                                                           A101
+ONURDEMİR      F213301038AC B CEDAEEDBCDEBCEEDECDDB                                                                           A101
+CERENTEKİN     F213301039ACCC CEBA EDAC AECEEEECDBC                                                                           A101
+EMREÖZTÜRK     F213301501AACEBCEDEE D CABECEEDEEDCA                                                                           B203
+GÜLÇETİN       F213301502AEABBECDAEEDDDAAECEADEBDEA                                                                           B203
+UMUTAVCI       F213301503AEBADBDBBAEBADDAEDCCDCACAC                                                                           B203
+PINARÇETİN     F213301504AEABBEECAEEDAEADECEECECDEB                                                                           B203
+MERVEYILMAZ    F213301505ABEAEE EAC  CDCAEBEDBCBDDC                                                                           B203
+İREMDOĞAN      F213301506AECAABAD DED CDACEA AEAD B                                                                           B203
+OĞUZÖZTÜRK     F213301507AABCECABB CBAADDA EB DCDBA                                                                           B203
+ÇAĞRIKAYA      F213301509AEEABBED EEDCC ADCEEDEADEA                                                                           B203
+CANÖZTÜRK      F213301510ABCDAAEEBACBBEBEEEAB DCAEB                                                                           B203
+KAANARSLAN     F213301511AABACBDCEEEDACAEEACEDEECBA                                                                           B203
+FATİHUÇAR      F213301512ADADEB EB DABEAACBCDEBCDEC                                                                           B203
+ŞEYMAARSLAN    F213301513AEACBEEBACEDACADCCBEDECDEC                                                                           B203
+ÇAĞRIYILMAZ    F213301514AAEACEEDBEEDCC AECECDDCDEA                                                                           B203
+ONURKILIÇ      F213301515ACABADADAEEDECAABBCEBEC BE                                                                           B203
+GÜLAKIN        F213301516AAABEEEEDEEAA CAE CAAEEAEA                                                                           B203
+MELİKEBULUT    F213301517ABC ADBBCCCBCBEBAEBBEECDAE                                                                           B203
+PINARTURAN     F213301518ACEAECDDDEEDACAEDCBEEACDEA                                                                           B203
+MERTKOÇ        F213301519ACDCCECDEEEEACABECEDDECDEA                                                                           B203
+AYŞEARSLAN     F213301520ADACEBEAEEEDABBCEEBECDAEED                                                                           B203
+NAZLIDEMİR     F213301521AADCDCACB BDEEAED  B EBCEA                                                                           B203
+KEREMTURAN     F213301522ACBEBCBADEEDACAAECEEDCCDEA                                                                           B203
+EBRUAVCI       F213301523ADCCDDCDDEBCBDCEDCDCADEDEC                                                                           B203
+MERTÖZTÜRK     F213301524AEBAADBECDCAABBDADCBCABAAB                                                                           B203
+ESRAYAVUZ      F213301525AABDADA CCCB  ABACCBEBCDCD                                                                           B203
+BURAKUÇAR      F213301527ACDAAAACCECEBCCBCEBEBADBBA                                                                           B203
+NAZLIGÜNEŞ     F213301528ACABBEECAEEECCAAECEEDBDDEA                                                                           B203
+ECEEKİNCİ      F213301529ADCECEABA CDECDACCBADBEDDA                                                                           B203
+UMUTAKIN       F213301530AEEDAEDEBCEBCCEAECEABCCDAA                                                                           B203
+OĞUZYAVUZ      F213301531ABABCAEDBEEDACAEEBAEADBDEA                                                                           B203
+ŞEYMABULUT     F213301532ADEBDDCA EEDDDABECADBDEEE                                                                            B203

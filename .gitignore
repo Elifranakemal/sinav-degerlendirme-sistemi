@@ -1,0 +1,32 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Node
+node_modules/
+dist/
+
+# Python
+__pycache__/
+.venv/
+
+# Büyük/yerel dosyalar
+SDS.mp4
+pptx_extract/
+
+# Docker ortam değişkenleri (gizli)
+.env
+mails/
+
+# Veritabanı yedekleri (kişisel veri içerir)
+backups/*
+!backups/README.md
+
+# TLS sertifikaları (gizli anahtar)
+certs/
+
+# Word kilit dosyaları ve geçici yerel yapılandırma
+~$*
+frontend/vite.tour.config.ts

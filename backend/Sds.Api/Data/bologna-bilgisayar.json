@@ -1,0 +1,612 @@
+[
+ {
+  "code": "3301151",
+  "name": "MATEMATİK-1",
+  "semester": 1,
+  "outcomes": [
+   "Temel sayı kümelerini ve çeşitlerini, denklem ve eşitsizlikleri tanımlayabilme",
+   "Fonksiyonlar ve fonksiyonların özelliklerini kullanabilme",
+   "Fonksiyonların limitlerini bulabilme",
+   "Fonksiyonların sürekliliğini inceleyebilme",
+   "Temel türev kurallarını ve uygulamalarını etkin bir şekilde hesaplayabilme",
+   "Türev uygulamaları ile grafik çizimi yapabilme"
+  ]
+ },
+ {
+  "code": "3301152",
+  "name": "FİZİK-1",
+  "semester": 1,
+  "outcomes": [
+   "Fizik alanındaki güncel bilgilere, yazılımlara, kuramsal ve uygulamalı bilgilere sahip olur. Fizik ile ilgili kaynakları kullanabilecek düzeyde bilgi donanımına sahip olur.",
+   "Fizik teorileri konularında kuramsal bilgiye sahip olur.",
+   "Fizik alanında edindiği kuramsal bilgileri uygulayabilir.",
+   "Deneysel verileri gerektiği biçimde değerlendirebilir.",
+   "Alanındaki kavram ve düşünceleri bilimsel yöntemlerle inceleyebilir, verileri yorumlayabilir, değerlendirebilir ve analiz edebilir."
+  ]
+ },
+ {
+  "code": "3301153",
+  "name": "TÜRK DİLİ I",
+  "semester": 1,
+  "outcomes": [
+   "Türk dilinin özelliklerini ve kurallarını örnekleriyle görür, öğrenir ve bunları günlük hayatına yansıtır.",
+   "Yazılı metinler ve sözlü materyaller üzerinden yapılacak uygulamalarla zengin bir kelime hazinesine sahip olur.",
+   "Çeşitli meslek ve bilim alanlarında dili doğru, etkili ve güzel kullanma becerileri kazanır,  çeşitli terimlerin varsa Türkçe karşılıklarını öğrenir.",
+   "Doğru bilgiye ulaşma, bilgiyi kullanabilme ve uygun yöntemlerle sunma yollarını öğrenir.",
+   "Bilimsel, eleştirel, sorgulayıcı, yorumlayıcı, yaratıcı, yapıcı düşünme becerileri kazanır.",
+   "Sosyal, kültürel ve millî sorumluluklar üstlenme bilinci kazanır, farkındalık yaratabilen bir düşünce sistematiğine sahip olur.",
+   "Okumanın, araştırmanın, yazmanın önemini kavrar, bu açılardan kendini geliştirir."
+  ]
+ },
+ {
+  "code": "3301154",
+  "name": "ATATÜRK İLKELERİ VE İNKILAP TARİHİ-1",
+  "semester": 1,
+  "outcomes": [
+   "Osmanlı Devletinin Çöküşü ile Modernleştirmeyi oluşturan temel ögelerin eksikliği arasındaki bağlantıyı algılar.",
+   "Türk İnkılabının oluşmasına yolaçan temel siyasî olayların sebeplerini tartışır.",
+   "Atatürk Önderliğinde yapılan Milli Mücadelenin ne gibi zorluklarla gerçekleştir diğinin idraki içersindedir"
+  ]
+ },
+ {
+  "code": "3301155",
+  "name": "YABANCI DİL-1",
+  "semester": 1,
+  "outcomes": [
+   "Öğrenciler, A2 düzeyindeki cümleleri ve kendilerine en yakın geçerlilikteki alanlara ilişkin sık kullanılan ifadeleri (temel kişisel ve ailevi bilgiler, alışveriş, yerel coğrafi bilgiler, istihdam vb. ) anlayabilir.",
+   "Öğrenciler, A2 düzeyinde, tanıdık ve rutin konularda, basit, doğrudan bilgi alışverişi gerektiren basit ve rutin görevleri gerçekleştirmek üzere ilteşim kurabilir.",
+   "Öğrenciler, A2 düzeyinde, geçmişlerine, yakın çevrelerine ve acil ihtiyaç alanlarına ilişkin konuları basit şekilde açıklayabilir.",
+   "Öğrenciler, A2 düzeyinde, en yakın kişisel ilgi alanlarına (çok temel kişisel ve ailevi bilgiler, alışveriş, yerel coğrafi bilgiler, iş alanları vb.) ilişkin net, yavaş, standart konuşmaları anlayabilir.",
+   "Öğrenciler, A2 düzeyinde, çok sık kullanılan sözcükleri ve ortak uluslararası ifadeleri içeren kısa ve basit metinleri anlayabilir. Reklamlar, prospektüsler ve zaman çizelgeleri gibi sık kullanılan, günlük, basit materyaller içinde belirli ya da tahmin edilebilir bilgileri bulabilirler.",
+   "Öğrenciler, \"geniş zaman\" yapısının isim cümleleri için kullanılan biçimini ve \"insanlar\" konusu üzerine belirli bazı sözcükleri  kullanarak hayatlarındaki insanlar ve sahip olduklarıyla ilgili konuşabilirler.",
+   "Öğrenciler, \"geniş zaman\" yapısını ve sık kullanılan bazı filleri kullanarak düzenli olarak yaptıkları işleri anlatabilir, çalışırken kullandıkları yerlerle ilgili konuşabilir.",
+   "Öğrenciler, \"şimdiki zaman\" yapısını kullanarak \"şimdi\", \"şu anda\" yaptıklarıyla ilgili konuşabilir. Spor ve egzersizle ilgili konuşabilirler.",
+   "Öğrenciler, \"şimdiki zaman\" yapısını kullanarak gelecek planlarıyla ilgili konuşabilirler.",
+   "Öğrenciler, \"nesne zamirleri\" ve \"hediyelik eşyalar\"la ilgili bazı belirli sözcükleri kullanarak hediye alıp vermekle ilgili konuşabilirler.",
+   "Öğrenciler, \"Geçmiş Zaman\" yapısını ve \"görüş ve hisler\" ve \"geçmiş olaylar\"la ilgili belirli sözcükleri kullanarak geçmiş yaşamlarındaki olaylara ilgili konuşabilir ya da geçmişle ilgili sorular sorabilir.",
+   "Öğrenciler, \"gelecek zaman\" yapılarından olan \"be going to\" yapısını kullanarak bir alış veriş gezisi planlayabilir.",
+   "Öğrenciler, artikeller ve \"para\" ve \"alışverişe\" ilişkin bazı belirli sözcükler kullanarak alışveriş alışkanlıklarıyla ilgili konuşabilirler.",
+   "Öğrenciler, \"iyelik sıfatları\" ve \"Kimin...?\" sorusunu ve ayrıca \"günlük eşyalar\"la ilgili belirli bazı sözcükleri kullanarak sahip oldukları şeylerle ilgili konuşabilir ve soru sorabilirler.",
+   "Öğrenciler \"bu/bunlar/şu/şunlar\" sözcüklerini ve iş ve çalışma yerlerine ilişkin belirli bazı sözcükleri kullanarak bu konularda konuşabilirler.",
+   "Öğrenciler diğer insanları selamlayabilir ve sohbet boşatabilir.",
+   "Öğrenciler spor ve egezersiz konularıyla ilgili belirli bazı sözcükleri kullanarak bu konularda konuşabilirler."
+  ]
+ },
+ {
+  "code": "3301156",
+  "name": "BİLGİSAYAR MÜHENDİSLİĞİNE GİRİŞ",
+  "semester": 1,
+  "outcomes": [
+   "Temel bilimleri bilgisayar mühendisligi alanında kullanabilme becerisi kazandırmak.",
+   "Temel bilgisayar mühendisliği konuları hakkında giriş bilgilerini edindirmek.",
+   "Mühendis bakış açısını kazandırmak.",
+   "Bir mühendisin, bir bilgisayar mühendisinin nasıl çalıştığını anlamalarını sağlamak.",
+   "Teknoloji takibi alışkanlığını kazandırmak.",
+   "Mesleklerinin, dijital dünyanın, mühendisliğin öneminin farkında olmalarını sağlamak.",
+   "İnovatif bir bakış açısı kazandırmak."
+  ]
+ },
+ {
+  "code": "3301157",
+  "name": "İŞ SAĞLIĞI VE GÜVENLİĞİ-1",
+  "semester": 1,
+  "outcomes": [
+   "İş Güvenliği tanımını öğrenir",
+   "İş Güvenliği ve Sağlığı tanımlarını ve kapsadığı alanları tanır",
+   "İş Sağlığı ve İş güvenliğinin tarihsel gelişimini öğrenir",
+   "Mühendislikte iş sağlığı ve iş güvenliği kültürünü tanır",
+   "İş Sağlığı ve İş Güvenliği ile ilgili Dünya ve Türkiye'deki yasal düzenlemeleri ve gelişimini bilir",
+   "İşletmelerde İş güvenliği kurulları ve yapısını anlar",
+   "İş Güvenliği kurulları ve görev tanımlarını öğrenir",
+   "Meslek hastalıklarının neler olduğunu ve kaynaklarını öğrenir",
+   "İş kazaları ve nedenlerini yorumlar. işletmeler için analiz yöntemlerini karşılaştırır.",
+   "Sosyal, fiziksel, psikolojik risk faktörlerini tanımlar bunlarla ilgili risk tahminlerinde bulunur."
+  ]
+ },
+ {
+  "code": "3301158",
+  "name": "LİNEER CEBİR",
+  "semester": 1,
+  "outcomes": [
+   "Vektör ve matrislerle ilgili temel kavramları tanımlar; matris işlemlerini (toplama, skalerle çarpma, matris çarpımı, transpoz, ters matris) uygular.",
+   "Lineer cebirsel denklem sistemlerini matris formunda ifade eder ve Gauss / Gauss-Jordan eliminasyon yöntemleriyle çözer.",
+   "Determinant hesaplar; determinant özelliklerini ters matris bulmada ve Cramer kuralıyla denklem sistemlerinin çözümünde kullanır.",
+   "Vektör uzayı ve alt uzay kavramlarını açıklar; vektörlerin lineer bağımsızlığını sınar, bir uzayın tabanını ve boyutunu belirler.",
+   "İç çarpım uzaylarında norm, açı ve diklik hesaplar; Gram-Schmidt yöntemiyle ortonormal taban oluşturur.",
+   "Bir dönüşümün lineer olup olmadığını belirler; lineer dönüşümün çekirdek ve görüntü uzaylarını bulur.",
+   "Bir lineer dönüşümü verilen tabanlara göre matrisle gösterir ve taban değişimi uygular.",
+   "Bir matrisin karakteristik polinomunu oluşturarak özdeğerlerini ve özvektörlerini hesaplar.",
+   "Bir matrisin köşegenleştirilebilir olup olmadığını belirler ve köşegenleştirilebilir matrisleri köşegenleştirir.",
+   "Lineer cebir kavram ve yöntemlerini bilgisayar mühendisliği ve diğer mühendislik derslerinde karşılaşılan problemlerin modellenmesinde ve çözümünde kullanır."
+  ]
+ },
+ {
+  "code": "3301251",
+  "name": "MATEMATİK-2",
+  "semester": 2,
+  "outcomes": [
+   "Serilerin yakınsaklık durumları hakkında yorum yapabilme",
+   "Has olmayan (Genelleştirilmiş) integralleri tanımlayabilme ve hesaplayabilme",
+   "Taylor ve Maclaurin serilerini matematik ve mühendislik problemlerinde etkin bir şekilde kullanabilme",
+   "Çok değişkenli fonksiyonların limit ve süreklilik hesabını gerçekleştirebilme",
+   "Kısmi ve doğrultu türevlerini ve ekstremum değer hesaplarını yapabilme",
+   "İntegralle alan, hacim ve yay uzunluğu hesaplayabilme"
+  ]
+ },
+ {
+  "code": "3301252",
+  "name": "FİZİK-2",
+  "semester": 2,
+  "outcomes": [
+   "Fizik alanındaki güncel bilgilere, yazılımlara, kuramsal ve uygulamalı bilgilere sahip olur. Fizik ile ilgili kaynakları kullanabilecek düzeyde bilgi donanımına sahip olur.",
+   "Fizik teorileri konularında kuramsal bilgiye sahip olur.",
+   "Fizik alanında edindiği kuramsal bilgileri uygulayabilir.",
+   "Deneysel verileri gerektiği biçimde değerlendirebilir.",
+   "Alanındaki kavram ve düşünceleri bilimsel yöntemlerle inceleyebilir, verileri yorumlayabilir, değerlendirebilir ve analiz edebilir."
+  ]
+ },
+ {
+  "code": "3301253",
+  "name": "TÜRK DİLİ II",
+  "semester": 2,
+  "outcomes": [
+   "Türk dilinin özelliklerini ve kurallarını örnekleriyle görür, öğrenir ve bunları günlük hayatına yansıtır.",
+   "Yazılı metinler ve sözlü materyaller üzerinden yapılacak uygulamalarla zengin bir kelime hazinesine sahip olur.",
+   "Çeşitli meslek ve bilim alanlarında dili doğru, etkili ve güzel kullanma becerileri kazanır,  çeşitli terimlerin varsa Türkçe karşılıklarını öğrenir.",
+   "Doğru bilgiye ulaşma, bilgiyi kullanabilme ve uygun yöntemlerle sunma yollarını öğrenir.",
+   "Bilimsel, eleştirel, sorgulayıcı, yorumlayıcı, yaratıcı, yapıcı düşünme becerileri kazanır.",
+   "Sosyal, kültürel ve millî sorumluluklar üstlenme bilinci kazanır, farkındalık yaratabilen bir düşünce sistematiğine sahip olur.",
+   "Okumanın, araştırmanın, yazmanın önemini kavrar, bu açılardan kendini geliştirir."
+  ]
+ },
+ {
+  "code": "3301254",
+  "name": "ATATÜRK İLKELERİ VE İNKILAP TARİHİ-2",
+  "semester": 2,
+  "outcomes": [
+   "İtilaf Devletlerinin Osmanlı Devletini paylaşma projelerini bilir.",
+   "İmparatorluktan milli devlete geçiş sürecini gerekçeleri ile birlikte anlar ve değerlendirir.",
+   "Atatürk Dönemi dış politikasını bilir.",
+   "Mustafa Kemal Atatürkün, Türkiyenin muasır medeniyet seviyesinin üzerine çıkarılması, fikrini anlar.",
+   "Atatürk Dönemi ekonomi politikasını bilir.",
+   "Milli Mücadele dönemi hakkında bilgi edinerek mücadelenin ruhunu kavrar.",
+   "Güncel konuları tarihi bilgiler ışığında değerlendirebilme yeteneği kazanır.",
+   "Konu alanı ile ilgili kavramları bilir.",
+   "Türkiye Cumhuriyetin kuruluşunu ve yapılan İnkılapları bilir.",
+   "Çok Partili hayata geçiş sürecini öğrenir."
+  ]
+ },
+ {
+  "code": "3301255",
+  "name": "YABANCI DİL-2",
+  "semester": 2,
+  "outcomes": [
+   "Öğrenciler, A2 düzeyindeki cümleleri ve kendilerine en yakın geçerlilikteki alanlara ilişkin sık kullanılan ifadeleri (temel kişisel ve ailevi bilgiler, alışveriş, yerel coğrafi bilgiler, istihdam vb. ) anlayabilir.",
+   "Öğrenciler, A2 düzeyinde, tanıdık ve rutin konularda, basit, doğrudan bilgi alışverişi gerektiren basit ve rutin görevleri gerçekleştirmek üzere ilteşim kurabilir.",
+   "Öğrenciler, A2 düzeyinde, geçmişlerine, yakın çevrelerine ve acil ihtiyaç alanlarına ilişkin konuları basit şekilde açıklayabilir.",
+   "Öğrenciler, A2 düzeyinde, en yakın kişisel ilgi alanlarına (çok temel kişisel ve ailevi bilgiler, alışveriş, yerel coğrafi bilgiler, iş alanları vb.) ilişkin net, yavaş, standart konuşmaları anlayabilir.",
+   "Öğrenciler, A2 düzeyinde, çok sık kullanılan sözcükleri ve ortak uluslararası ifadeleri içeren kısa ve basit metinleri anlayabilir. Reklamlar, prospektüsler ve zaman çizelgeleri gibi sık kullanılan, günlük, basit materyaller içinde belirli ya da tahmin edilebilir bilgileri bulabilirler."
+  ]
+ },
+ {
+  "code": "3301256",
+  "name": "PROGRAMLAMA DİLİ-1",
+  "semester": 2,
+  "outcomes": [
+   "Algoritma ve temel programlama kavramlarını açıklar.",
+   "Verilen bir problemi analiz ederek uygun algoritmayı ve çözüm yöntemini geliştirir.",
+   "C programlama dilinin temel yapılarını kullanarak program geliştirir.",
+   "Diziler, fonksiyonlar, göstericiler, dinamik bellek ve yapıları kullanarak programlama problemlerini çözer.",
+   "Dosya işlemleri ve uygun programlama tekniklerini kullanarak veri işleyen uygulamalar geliştirir.",
+   "Programlarını test eder, hatalarını belirler ve çözümün doğruluğunu değerlendirir."
+  ]
+ },
+ {
+  "code": "3301257",
+  "name": "İŞ SAĞLIĞI VE GÜVENLİĞİ-2",
+  "semester": 2,
+  "outcomes": []
+ },
+ {
+  "code": "3301258",
+  "name": "AYRIK MATEMATİK",
+  "semester": 2,
+  "outcomes": [
+   "Matematiksel mantık ve Boole cebirinin temel kavramlarını kullanarak mantıksal ifadeleri analiz edebilir ve sadeleştirebilir.",
+   "Kümeler, küme işlemleri, fonksiyonlar, diziler ve toplamların temel özelliklerini kullanarak ayrık matematik problemlerini çözebilir.",
+   "Sayılar teorisi ve sayma tekniklerinin temel kavramlarını kullanarak ayrık yapıların özelliklerini ve olası durumları belirleyebilir.",
+   "Ayrık olasılığın temel kavramlarını kullanarak olasılık problemlerini çözebilir ve sonuçları yorumlayabilir.",
+   "Bağıntılar, graflar ve ağaçların temel kavramlarını kullanarak bilgisayar mühendisliği problemlerini modelleyebilir ve çözebilir."
+  ]
+ },
+ {
+  "code": "3301351",
+  "name": "NESNEYE YÖNELİK PROGRAMLAMA DİLİ",
+  "semester": 3,
+  "outcomes": [
+   "Nesneye yönelik programlama ile yapısal (yordamsal) programlama arasındaki farkları saptar.",
+   "Java programlama dilinin temellerini ve kütüphanelerini kavrar.",
+   "Nesneye yönelik programlamada nesne, sınıf, çözümleme, tasarım-modelleme vb. kavramlarını bilir ve nesneye yönelik program geliştirme yetkinliği kazanır.",
+   "Nesneye Yönelik Programlama metodolojisi ve değişik metot yapıları ile uygulamalar geliştirir.",
+   "Kalıtım ve çok-biçimlilik özelliklerini yorumlar ve program yazar.",
+   "Soyutlama ve Arayüzleri kullanarak nesneye yönelik çözümler üretir."
+  ]
+ },
+ {
+  "code": "3301352",
+  "name": "İŞLETİM SİSTEMLERİ",
+  "semester": 3,
+  "outcomes": [
+   "Bilgisayar sistemlerinin önyükleme (boot) mekanizmalarını (BIOS/UEFI, MBR/GPT), ön yükleyici (bootloader) yapılarını ve disk bölümleme sınırlarını kuramsal ve uygulamalı düzeyde analiz edebilme; çöken önyükleme kayıtlarını ve sistemleri kurtarma yöntemlerini uygulayabilme.",
+   "Manyetik diskler (HDD) ve katı hal sürücülerinin (SSD/NAND) fiziksel çalışma prensiplerini, arayüzlerini ve protokollerini (SATA, PCIe, NVMe) karşılaştırabilme; erişim süresi, I/O gecikmesi ve blok/kümeleme parametrelerine dayalı sistem performansını hesaplayıp değerlendirebilme.",
+   "Farklı dosya sistemlerinin (FAT, NTFS, ext4, modern CoW mimarileri) veri yerleşim, metadata ve günlükleme (journaling) mekanizmalarını inceleyebilme; adli bilişim/disk editörü araçlarıyla dosya özniteliklerini ve mantıksal disk yapısını analiz edebilme.",
+   "İşletim sistemi çekirdeği, mod geçişleri (User/Kernel mode), süreç (process) yaşam döngüsü ve iş parçacığı (thread) modelleri arasındaki ilişkiyi açıklayabilme; süreç izleme araçları ve sistem çağrıları yardımıyla süreç durumlarını, sinyalleri ve bağlam değişimlerini (context switch) denetleyebilme.",
+   "Tip-1 ve Tip-2 hipervizör mimarilerini, donanım destekli sanallaştırma yöntemlerini ve sanal ağ modlarını (NAT, Bridged, Host-Only) kuramsal olarak değerlendirebilme; kaynak atamalarını ve sanal laboratuvar ortamlarını gereksinimlere uygun olarak yapılandırabilme.",
+   "Linux ortamında dosya izinlerini (UGO, SUID/SGID/Sticky bit), kullanıcı/grup hiyerarşisini, systemd servislerini ve temel ağ/SSH yapılandırmasını yönetebilme; sistem loglarını filtreleyerek ve blok düzeyinde yedekleme araçlarını (dd vb.) kullanarak güvenli sistem yönetimi pratiklerini yürütebilme."
+  ]
+ },
+ {
+  "code": "3301353",
+  "name": "MANTIK DEVRELERİ-1",
+  "semester": 3,
+  "outcomes": [
+   "Analog ve sayısal sistemlerin temel kavramlarını açıklayabilir; sayı sistemleri ve sayısal kodlar arasında dönüşümler gerçekleştirebilir.",
+   "Boolean cebri ve De Morgan kurallarını kullanarak Boolean ifadelerini oluşturabilir, analiz edebilir ve sadeleştirebilir.",
+   "Temel ve özel mantık kapılarını kullanarak verilen Boolean fonksiyonlarını mantık devreleri biçiminde ifade edebilir ve gerçekleştirebilir.",
+   "Mantık fonksiyonlarını doğruluk tablosu, Boolean ifadeleri ve standart/kanonik gösterimler kullanarak analiz edebilir ve ifade edebilir.",
+   "Karnaugh haritaları ve QuineMcCluskey yöntemlerini kullanarak Boolean fonksiyonlarını sadeleştirebilir ve uygun çözüm yöntemini belirleyebilir.",
+   "Kombinasyonel mantık devrelerini analiz edebilir, Boolean fonksiyonlarına dayalı olarak tasarlayabilir, gerçekleyebilir ve tasarımın doğruluğunu test edebilir."
+  ]
+ },
+ {
+  "code": "3301354",
+  "name": "VERİ YAPILARI VE UYGULAMALARI",
+  "semester": 3,
+  "outcomes": [
+   "Algoritmaların zaman ve alan karmaşıklıklarını analiz edebilir ve özyinelemeli algoritmalar tasarlayarak uygulayabilir.",
+   "İşaretçiler ve dinamik bellek yönetimini kullanarak bağlı liste veri yapılarını tasarlayabilir ve temel liste işlemlerini gerçekleştirebilir.",
+   "Yığın ve kuyruk veri yapılarını dizi ve bağlı liste kullanarak gerçekleştirebilir ve bu yapıları problem çözümünde kullanabilir.",
+   "Ağaç veri yapılarını oluşturabilir; ikili arama ağaçlarında ekleme, silme, arama ve dolaşma algoritmalarını uygulayabilir.",
+   "Temel sıralama ve arama algoritmalarını uygulayabilir, karmaşıklıklarını analiz edebilir ve performanslarını karşılaştırabilir.",
+   "Karma tabloları ve graf veri yapılarını oluşturabilir ve bu yapılara ilişkin temel algoritmaları problem çözümünde uygulayabilir.",
+   "Bir problemin gereksinimlerine uygun veri yapısı ve algoritmayı seçebilir; seçimini zaman ve bellek kullanımı açısından gerekçelendirebilir."
+  ]
+ },
+ {
+  "code": "3301355",
+  "name": "ELEKTRONİK DEVRE ELEMANLARI VE ÖLÇME",
+  "semester": 3,
+  "outcomes": [
+   "Dirençlerin birbirleri ile paralel-seri-karışık bağlanması durumunda eşdeğer direnç hesaplamayı öğrenir",
+   "Devrede birden fazla enerji kaynağı olması durumunda kollardan akan akım hesabı problemlerini çözer",
+   "Devrenin verilen iki düğüm noktası arasında Thevenin ve norton eşdeğerini hesaplar",
+   "Kondansatör, Bobin ve dirençlerin birlikte bulunduğu devreyi analiz eder",
+   "Diyot çeşitleri ve çalışma prensibini öğrenir",
+   "Opamp içeren devrelerde, kollardan akan akımı hesaplar",
+   "Transistör içeren devrelerde, kollardan akan akımı hesaplar"
+  ]
+ },
+ {
+  "code": "3301356",
+  "name": "SAYISAL YÖNTEMLER",
+  "semester": 3,
+  "outcomes": [
+   "Uygulamada karşılaşaşılan problemleri ve deneyler sonucu elde edilen bulguları değerlendirme yeteneği edinir",
+   "Fen ve Mühendislik problemlerini bilgisayar ortamında modelleyip çözebilmek için gerekli altyapıyı edinir",
+   "Sayısal çözüm yaklaşımlarının mutlaka bir algoritma yapısına dayandığının anlar.",
+   "Bilgisayar ve yazılım dillerinin mühendislik hayatında nasıl bir fonksiyon icra ettiğini bilir.",
+   "Teorik derslerde el ile yapılan tüm hesaplamaların bilgisayar ortamına nasıl taşınabileceği ve bu problemlerin bilgisayarlara nasıl çözdürülebileceği hakkında beceri kazanır.",
+   "Mühendislik problemlerini çözmek üzere sayısal yöntemleri programlamada kullanabilme ;",
+   "Özel bir problem durumunun çözümü için gereken uygun sayısal yöntemi seçerek uygular.",
+   "Belirli bir konuda doğru çözüm yöntemi seçme becerisine sahip olur",
+   "Matematiksel model kurma becerisine sahip olur",
+   "Hata hesaplar ve  değerlendirebilir"
+  ]
+ },
+ {
+  "code": "3301357",
+  "name": "iSTATİSTİK VE OLASILIK",
+  "semester": 3,
+  "outcomes": [
+   "Sayısal verilerin istatistiksel hesaplamasını yapar",
+   "Merkezi eğilim ölçülerini hesaplar ve yorumlar",
+   "Değişkenlik ölçülerini hesaplar ve yorumlar",
+   "Olaylar içindeki belirsizlikleri temsil etmek için olasılık kavramlarını kullanır",
+   "Olaylar içindeki belirsizlikleri temsil etmek için rassal değişkenleri kullanır.",
+   "Rassal değişkenlerin istatistiksel hesaplamasını yapar.",
+   "Olasılık yoğunluk ve kümülatif dağılım fonksiyonlarını içeren olasılık hesaplama problemlerini çözer",
+   "Birkaç yaygın olasılık dağılımını tanır",
+   "R Studio ile temel istatistiksel hesaplamaları yapar",
+   "Hipotez testleri yardımıyla manidarlık çıkarımlarında bulunur"
+  ]
+ },
+ {
+  "code": "3301451",
+  "name": "MÜHENDİSLİK MATEMATİĞİ",
+  "semester": 4,
+  "outcomes": [
+   "Matematiksel teknikleri nasıl kullanacağını bilir.",
+   "Etkin karar verebilme becerisi kazanır.",
+   "Gerçek durumları kuram ve kavramlar ışığında inceler.",
+   "Öğrenciler birçok matematiksel problemlerin diferansiyel denklem modelini kurarak çözümünü öğrenecektir.",
+   "Lineer diferansiyel denklem sistemlerini Laplace dönüşümü ile çözer.",
+   "Model oluşturur.",
+   "Diferansiyel denklemleri kuvvet serileri yöntemiyle çözer.",
+   "Fourier serilerini kullanarak sınır değer problemlerini çözer."
+  ]
+ },
+ {
+  "code": "3301452",
+  "name": "PROGRAMLAMA DİLİ-2",
+  "semester": 4,
+  "outcomes": [
+   ".NET Teknolojilerinin içeriği ve kullanımı hakkında temel düzeyde bilgi ve becere sahibi olma",
+   "CSharp programlama dilinin temel özellikleri hakkında bilgi sahibi olarak uygulama geliştirebilme beceresi",
+   "CSharp programlama dilinde nesneleri kullanarak yazılım geliştirebilme",
+   "CSharp programlama dili ile sınıf tasarımlarında kalıtım tekniğini kullanabilme",
+   "CSharp programlama dili ile sınıf tasarımlarında çok-biçimlilik tekniğini kullanabilme",
+   "CSharp programlama dili ile Console, Windows ve sınıf kütüphane projeleri geliştirebilme",
+   "CSharp programlama dili ile delegeleri kullanarak olay tabanlı program geliştirebilme",
+   ".NET Frameworkteki I/O ve Collections ad uzaylarını kullanarak veri yapıları için daha verimli kodlamalar yapabilme",
+   "CSharp programlama dili ile görsel ve nesneye dayalı yazılımlar geliştirme bilgi ve becerisini edinme",
+   "Profesyonel yazılım geliştirme temelleri ve etiği hakkında bilgi sahibi olma"
+  ]
+ },
+ {
+  "code": "3301453",
+  "name": "MANTIK DEVRELERİ-2",
+  "semester": 4,
+  "outcomes": [
+   "Bileşik mantık devrelerinin genel yapısını açıklar; kodlayıcı, kod çözücü, kod çevirici, multiplexer/demultiplexer, karşılaştırıcı ve aritmetik devreleri analiz eder ve tasarlar.",
+   "Flip-flop kavramını ve türlerini (RS, JK, D, T, master/slave RS) açıklar, flip-flop dönüşümlerini yapar ve asenkron girişlerin işlevini yorumlar.",
+   "Ardışıl mantık devrelerini analiz eder; senkron ve asenkron ardışıl devreleri durum tablosu ve durum diyagramı kullanarak tasarlar.",
+   "Asenkron (ripple), senkron, ring ve yukarı/aşağı sayıcıları tasarlar ve sayıcıları uygulamalarda kullanır.",
+   "Kaydedicileri ve kaymalı kaydedicileri bilgi giriş-çıkış yöntemine göre sınıflandırır, tasarlar ve uygulamalarda kullanır.",
+   "Bellek elemanlarını ve programlanabilir mantık elemanlarını sınıflandırır, bunlarla mantık fonksiyonlarını gerçekler."
+  ]
+ },
+ {
+  "code": "3301454",
+  "name": "VERİTABANI YÖNETİM SİSTEMLERİ",
+  "semester": 4,
+  "outcomes": [
+   "Veritabanı yönetim sistemlerinin bileşenlerini, mimarilerini ve veri modellerini açıklayabilir; farklı veri modellerinin özelliklerini karşılaştırabilir.",
+   "Verilen gereksinimlere uygun varlık-ilişki modelleri oluşturabilir ve bu modelleri anahtarlar ile bütünlük kısıtlarını dikkate alarak ilişkisel veritabanı şemalarına dönüştürebilir.",
+   "Fonksiyonel ve çok değerli bağımlılıkları belirleyebilir; normalizasyon yöntemlerini uygulayarak veri tekrarını ve veri anomalilerini azaltan ilişkisel şemalar tasarlayabilir.",
+   "İlişkisel cebir ve SQL kullanarak veritabanı sorguları oluşturabilir; SQL ile veri tanımlama, veri ekleme, güncelleme ve silme işlemlerini gerçekleştirebilir.",
+   "Görünümler, saklı yordamlar ve tetikleyiciler oluşturarak veritabanı işlemlerini gerçekleştirebilir ve veritabanı uygulamalarının işlevselliğini geliştirebilir.",
+   "Veritabanı yönetim sistemlerinde kullanıcı yetkilendirme, erişim kontrolü ve veri bütünlüğü mekanizmalarını uygulayarak veritabanı güvenliğini sağlayabilir.",
+   "Verilen bir problemin gereksinimlerine uygun ilişkisel veritabanı tasarlayabilir, SQL kullanarak gerçekleştirebilir ve tasarımını veri bütünlüğü ve işlevsellik açısından değerlendirebilir."
+  ]
+ },
+ {
+  "code": "3301455",
+  "name": "YAZILIM MÜHENDİSLİĞİ",
+  "semester": 4,
+  "outcomes": [
+   "Yazılım Mühendisliği"
+  ]
+ },
+ {
+  "code": "3301456",
+  "name": "MOBİL PROGRAMLAMA",
+  "semester": 4,
+  "outcomes": [
+   "Mobil programlanmanın ne olduğunu öğrenir",
+   "Nesneye yönelik programlama dili ile mobil yazılım geliştirir",
+   "Mobil yazılım geliştirme ortamlarını kurar",
+   "Açık kaynak kodlu kütüphane sistemlerini kullanır",
+   "Mobil arayüz tasarımlarını yapar",
+   "Mobil uygulamaları marketlere yükler",
+   "Mobil uygulama üzerinde dosya işlemleri yapar",
+   "API ile çalışan mobil uygulamalar geliştirir",
+   "Yerel veritabanı ile çalışan mobil uygulamalar geliştirir",
+   "Veritabanı ile çalışan mobil uygulamalar geliştirir"
+  ]
+ },
+ {
+  "code": "3301551",
+  "name": "MİKROİŞLEMCİLER VE MİKRODENETLEYİCİLER",
+  "semester": 5,
+  "outcomes": [
+   "Mikroişlemci ve mikrodenetleyici mimarileri arasındaki temel farkları, Harvard mimarisi ile RISC (Reduced Instruction Set Computer) kavramını açıklayabilmek.",
+   "PIC16F84 mikrodenetleyicisinin donanımsal mimarisini (Flash/RAM bellek yapıları, W register, I/O portları, osilatör çeşitleri ve reset devreleri) analiz edebilmek.",
+   "Assembly dili yazım kurallarını, sayı sistemlerini (Hex, Binary, Desimal, ASCII) ve 35 komuttan oluşan komut setini (byte/bit yönlendirmeli, sabit işleyen ve kontrol komutları) kullanarak kod yazabilmek.",
+   "MPASM derleyicisini kullanarak kaynak kodları derlemek, hata ayıklamak(LST / ERR dosyaları) ve hazırlanan .HEX dosyalarını programlama donanımı (ProtoPIC vb.) aracılığıyla mikrodenetleyiciye yükleyip test edebilmek.",
+   "Zaman geciktirme döngüleri, alt programlar, bit kaydırma, mantıksal/aritmetik işlemler ve çevrim tabloları (Lookup Table) yardımıyla karmaşık algoritmalar geliştirebilmek.",
+   "Mikrodenetleyici uygulamalarında C programlama dilinin temel yapı taşlarını (veri tipleri, işaretçiler/pointers, diziler, fonksiyonlar ve ön işlemci direktifleri) PIC mimarisine uyarlayarak kullanabilmek.",
+   "PIC C kütüphanelerini ve register konfigürasyonunlarını etkin bir şekilde yönetebilmek.",
+   "Harici donanım elemanlarını (LCD ekranlar, tuş takımları, step/DC motorlar ve çeşitli sensörler) PIC tabanlı sistemlere entegre ederek C dilinde kontrol yazılımları geliştirebilmek.",
+   "Geliştirilen PIC C projelerinde simülasyon araçları (Proteus vb.) ve hata ayıklama tekniklerini kullanarak donanım-yazılım bütüncül testlerini gerçekleştirmek ve optimize edilmiş kod yazabilmek.",
+   "PIC C dilinin temel sözdizimini (değişkenler, temel matematiksel işlemler ve giriş/çıkış komutları) kavrayarak basit LED yakma ve buton okuma uygulamaları yapabilmek."
+  ]
+ },
+ {
+  "code": "3301552",
+  "name": "PROGRAMLAMA DİLİ-3",
+  "semester": 5,
+  "outcomes": [
+   ".NET Teknolojilerinin içeriği ve kullanımı hakkında ileri düzeyde bilgi ve becere sahibi olma",
+   "CSharp programlama dilinin ileri özellikleri hakkında bilgi sahibi olarak uygulama geliştirebilme beceresi",
+   "CSharp programlama dilinde tsasrım desenlerini kullanarak yazılım geliştirebilme",
+   "CSharp programlama dili ile ADO.NET ve ORM araçlarının kullanıldığı projeler geliştirebilme",
+   "CSharp programlama dili ile System.Reflection özelliklerini kullanan projeler geliştirebilme",
+   "CSharp programlama dili ile ICollection,IComparer,IDictionary,IDictionaryEnumerator,IEnumerable,IEnumerator,IList,IHashProvider gibi arayüzleri implent ederek keni koleksiyon türlerini geliştirebilme",
+   "CSharp programlama dili ile LINQ kütüphanesini kullanan projeler geliştirebilme",
+   "CSharp programlama dili ile event ve Delate sınıfını kullanarak kendi olaylarını içeren projeler geliştirebilme",
+   "To be able to develop projects containing their own events using event and Delate classes with CSharp",
+   "CSharp programlama dili ile çok kanallı projeler geliştirebilme"
+  ]
+ },
+ {
+  "code": "3301553",
+  "name": "VERİ HABERLEŞMESİ VE AĞLAR",
+  "semester": 5,
+  "outcomes": [
+   "Veri haberleşmesinin temel kavramlarını ve veri iletim tekniklerini açıklar.",
+   "Analog ve sayısal sinyalleri temel iletişim parametreleri açısından analiz eder.",
+   "İletim ortamlarını ve çoğullama tekniklerini karşılaştırır.",
+   "OSI ve TCP/IP modellerini ve temel ağ protokollerini açıklar.",
+   "Ethernet tabanlı LAN'ları ve temel ağ cihazlarını tasarlar ve yapılandırır.",
+   "IP adresleme, subnetting ve temel yönlendirme işlemlerini gerçekleştirir.",
+   "Temel ağ protokollerini ve ağ trafiğini uygun yazılım araçlarıyla analiz eder."
+  ]
+ },
+ {
+  "code": "3301554",
+  "name": "TEKNİK İNGİLİZCE",
+  "semester": 5,
+  "outcomes": [
+   "Bilgisayar mühendisliği alanındaki İngilizce teknik ve mesleki terimlerin bağlama uygun anlamını ve kullanımını belirler.",
+   "Kısa İngilizce teknik, akademik ve mesleki metinlerin ana düşüncesini ve metinde açıkça verilen ayrıntıları belirler.",
+   "İngilizce teknik açıklamalarda, yönergelerde ve İngilizce açıklamalı tablo veya şemalarda verilen bilgileri yorumlar.",
+   "İngilizce teknik cümle ve paragraflarda anlamı koruyan, dil kullanımı ve metin düzeni açısından uygun düzeltmeleri seçer.",
+   "Verilen teknik veya mesleki durum için amaca, hedef kitleye ve sağlanan bilgilere uygun İngilizce cümle veya paragrafı seçenekler arasından belirler."
+  ]
+ },
+ {
+  "code": "3301651",
+  "name": "YAPAY ZEKA",
+  "semester": 6,
+  "outcomes": [
+   "Yapay Zeka, makine öğrenmesi algoritma ve kavramları hakkında bilgi sahibi olabilme",
+   "Yapay sinir ağlarını ve temel özelliklerini kavrayabilme",
+   "Uzman sistemlerin yapısını ve temel özelliklerini kavrayabilme",
+   "Genetik algoritmayı ve temel özelliklerini kavrayabilme",
+   "Bulanık Mantık algoritmalarını ve temel özelliklerini kavrayabilme",
+   "Parçacık Sürü Optimizasyonu algoritmasını ve temel özelliklerini kavrayabilme",
+   "Yapay Arı Kolonisi Optimizasyon algoritmasını ve temel özelliklerini kavrayabilme",
+   "Danışmanlı ve danışmansız öğrenme algoritmaları ve temel kavramları hakkında bilgi sahibi olabilme",
+   "Geleneksel yazılım geliştirme ve bir zeki yazılım geliştirmeyi birbirinden ayırabilme",
+   "Yapay Zeka için gerekli programlama dilleri hakkında fikir sahibi olabilme"
+  ]
+ },
+ {
+  "code": "3301652",
+  "name": "OTOMATA TEORİSİ VE BİÇİMSEL DİLLER",
+  "semester": 6,
+  "outcomes": [
+   "Küme ve biçimsel dil işlemlerini verilen örneklere uygular; verilen temel ispat adımlarının geçerliliğini değerlendirir.",
+   "Verilen DFA ve NFA modellerinin bir girdi dizgesini kabul edip etmediğini ve eşdeğer gösterimlerini belirler.",
+   "Düzenli ifadelerle tanımlanan dilleri karşılaştırır; düzenli olmamaya ilişkin verilen pompalama lemması gerekçesini değerlendirir.",
+   "Verilen bağlamdan bağımsız gramerlerde türetimleri, ayrıştırma ağaçlarını ve belirsizlik örneklerini çözümler.",
+   "Verilen yığıtlı otomatların hesaplama adımlarını izler; bağlamdan bağımsız dillerin ifade gücü ve sınırlarına ilişkin verilen örnekleri değerlendirir.",
+   "Verilen Turing makinesinin hesaplama adımlarını yorumlar; temel örneklerde tanınabilirlik ile karar verilebilirliği ayırt eder.",
+   "Verilen çalışma süresi ve problem örneklerini temel karmaşıklık kavramları açısından karşılaştırır; P, NP ve NP-tam sınıflarına ilişkin ifadeleri değerlendirir."
+  ]
+ },
+ {
+  "code": "3301653",
+  "name": "GÖRÜNTÜ İŞLEME",
+  "semester": 6,
+  "outcomes": [
+   "Görüntü oluşumu, ışık, renk, insan görme sistemi ve sayısal görüntü temsilinin temel kavramlarını açıklar.",
+   "Gri-seviyeli ve renkli görüntülerde histogram, renk uzayları ve temel görüntü dönüşümlerini uygular ve yorumlar.",
+   "Görüntü iyileştirme, filtreleme ve restorasyon tekniklerini uygular ve elde edilen sonuçları değerlendirir.",
+   "Kenar bulma, segmentasyon ve morfolojik görüntü işleme yöntemlerini uygular ve sonuçlarını analiz eder.",
+   "Farklı görüntü işleme problemleri için uygun algoritmaları seçer, parametrelerini belirler ve alternatif yöntemleri karşılaştırır.",
+   "MATLAB veya eşdeğer bir programlama ortamında sayısal görüntü işleme uygulamaları geliştirir.",
+   "Belirli bir görüntü işleme problemine yönelik bütünleşik bir çözüm geliştirir, deneysel sonuçları analiz eder ve raporlar."
+  ]
+ },
+ {
+  "code": "3301654",
+  "name": "MÜHENDİSLİK TASARIMI",
+  "semester": 6,
+  "outcomes": [
+   "Aktif öğrenme yöntemlerini kullanarak takım çalışmasında görev alır, etkin toplantı yürütür ve mesleki iletişim kurar.",
+   "Yenilikçi problem çözme yöntemleriyle problemi tanımlar, alternatif çözümler üretir ve karar metodolojisiyle uygun çözümü seçer.",
+   "Seçilen çözümü gerçekçi kısıtlar ve standartlar çerçevesinde tasarlar, uygular ve uygulamanın sonuçlarını değerlendirir.",
+   "Mühendislik etiği ilkelerini etik karar verme süreçlerinde kullanır.",
+   "Tasarım sürecini iş ve tasarım günlüğü ile belgeler; kendi öğrenme düzeyini ve gelişimini değerlendirir.",
+   "Tersine mühendislik yoluyla mevcut bir sistemi analiz eder ve tasarım projesinde modern mühendislik araçlarını kullanır."
+  ]
+ },
+ {
+  "code": "3301751",
+  "name": "BİLGİSAYAR MÜHENDİSLİĞİ UYGULAMALARI",
+  "semester": 7,
+  "outcomes": [
+   "Gerçek veya gerçekçi bir mühendislik problemini tanımlar, gereksinim ve kısıtları belirler, alternatif çözümleri karşılaştırır.",
+   "Seçilen çözümü gerçekçi kısıtlar ve mühendislik standartları çerçevesinde tasarlar.",
+   "Uygun modern mühendislik araçlarını kullanarak tasarımı gerçekleştirir.",
+   "Çözümü test eder, doğrular ve sonuçları analiz ederek yorumlar.",
+   "Projeyi zaman, maliyet ve risk açısından yönetir; takım çalışmasında etik ilkelere uygun sorumluluk alır.",
+   "Proje sonuçlarını rapor, sunum ve savunma ile iletir; yeni bilgi ve teknolojileri bağımsız olarak öğrenir."
+  ]
+ },
+ {
+  "code": "3301752",
+  "name": "BİLGİSAYAR MİMARİSİ VE ORGANİZASYONU",
+  "semester": 7,
+  "outcomes": [
+   "Bilgisayar mimarisi ve organizasyonuna ilişkin temel kavramları, bilgisayar sisteminin temel bileşenlerini ve bu bileşenler arasındaki ilişkileri açıklar.",
+   "Bilgisayar sistemlerinin performansını saat çevrimi, frekans, CPI, CPU zamanı, MIPS ve hızlanma gibi temel performans ölçütlerini kullanarak hesaplar ve değerlendirir.",
+   "Komut kümesi mimarilerini, adresleme yöntemlerini ve RISCCISC yaklaşımlarını karşılaştırır; sayısal veri gösterimi ve bilgisayar aritmetiğine ilişkin temel işlemleri uygular.",
+   "Komut yürütme çevrimini, işlemci veri yolunu, yazmaçları ve kontrol birimini analiz eder; pipeline mimarisinin çalışma prensiplerini, tehlikelerini ve performans etkilerini değerlendirir.",
+   "Paralel işlem sistemlerini Flynn sınıflandırmasına göre sınıflandırır ve çok çekirdekli sistemlerin temel organizasyon yapılarını karşılaştırır.",
+   "Bellek hiyerarşisi, ana bellek, önbellek ve sanal bellek yapılarını analiz eder; önbellek ve adres dönüşüm mekanizmalarının sistem performansına etkilerini değerlendirir.",
+   "Giriş/çıkış organizasyonu, kesmeler, DMA, sistem veri yolları ve işletim sistemiişlemci etkileşiminin temel çalışma prensiplerini açıklar ve bu mekanizmaların işlemci kullanımına etkilerini analiz eder."
+  ]
+ },
+ {
+  "code": "3301753",
+  "name": "VERİ BİLİMİ",
+  "semester": 7,
+  "outcomes": [
+   "Veri biliminin temel kavramlarını, süreçlerini ve uygulama alanlarını açıklayabilir; farklı veri türlerini ve veri kaynaklarını değerlendirebilir.",
+   "Farklı kaynaklardan elde edilen verileri uygun yöntemlerle temizleyebilir, dönüştürebilir ve analiz için kullanılabilir hâle getirebilir.",
+   "Veri bilimi problemlerinde lineer cebir, istatistik ve olasılık temelli yöntemleri kullanarak verileri analiz edebilir ve yorumlayabilir.",
+   "Verileri uygun görselleştirme teknikleriyle sunabilir ve veri içerisindeki örüntüleri, ilişkileri ve eğilimleri görsel olarak analiz edebilir.",
+   "Makine öğrenmesi yöntemlerini veri bilimi problemlerine uygulayabilir, uygun performans değerlendirme ölçütlerini kullanarak modellerin sonuçlarını değerlendirebilir."
+  ]
+ },
+ {
+  "code": "3301754",
+  "name": "GİRİŞİMCİLİK VE PROJE YÖNETİMİ",
+  "semester": 7,
+  "outcomes": [
+   "Başarılı bir girişim kurmaya motive olma",
+   "İş fikri oluşturmayı öğrenme",
+   "Pazar araştırması yapmayı ve pazarlama planı hazırlamayı öğrenme",
+   "Üretim araştırması yapmayı ve üretim planı hazırlamayı öğrenme",
+   "Başarılı bir girişimin kurulması için genel çevre analizlerinin nasıl yapılacağını öğrenme"
+  ]
+ },
+ {
+  "code": "3301851",
+  "name": "İŞLETMEDE MESLEKİ EĞİTİM",
+  "semester": 8,
+  "outcomes": [
+   "Bilgisayar mühendisliği alanında edindiği kuramsal ve uygulamalı bilgileri gerçek iş ortamındaki mühendislik problemlerinin çözümünde kullanır.",
+   "İşyerinde kullanılan güncel mühendislik yöntemlerini, bilişim araçlarını ve teknolojileri kullanır ve kullanım amaçlarını değerlendirir.",
+   "Bireysel olarak ve işyeri ekipleri içerisinde etkin çalışır, görev ve sorumluluklarını yerine getirir ve profesyonel iletişim kurar.",
+   "İşyeri süreçlerini zaman, kaynak, kalite, risk ve sürdürülebilirlik boyutlarını dikkate alarak değerlendirir.",
+   "Mesleki etik, iş sağlığı ve güvenliği, ilgili mevzuat, standartlar, bilgi güvenliği ve veri mahremiyeti ilkelerine uygun hareket eder.",
+   "Mesleki gelişim gereksinimlerini belirler, yeni teknolojileri takip eder ve gerekli bilgi ve becerileri bağımsız olarak geliştirir.",
+   "İşyerinde gerçekleştirdiği mühendislik çalışmalarını ve karşılaştığı problemlere yönelik çözümleri analiz eder, raporlar ve sunar."
+  ]
+ },
+ {
+  "code": "3301852",
+  "name": "STAJ-1",
+  "semester": 8,
+  "outcomes": [
+   "Bilgisayar Mühendisliği ile ilgili alanlarda bilgi birikimi edinir.",
+   "Kuramsal bilgi birikimini gerçek hayat problemlerine uygulayabilir.",
+   "Çözümleme ve tasarım uygulamaları yapabilir.",
+   "Mezun olmadan sektörün işleyişi ve Bilgisayar mühendisliğinin sorumluluk   alanları hakkında bilgi edinir."
+  ]
+ },
+ {
+  "code": "3301853",
+  "name": "STAJ-2",
+  "semester": 8,
+  "outcomes": [
+   "Bilgisayar Mühendisliği ile ilgili alanlarda bilgi birikimi edinir.",
+   "Kuramsal bilgi birikimini gerçek hayat problemlerine uygulayabilir.",
+   "Çözümleme ve tasarım uygulamaları yapabilir.",
+   "Mezun olmadan sektörün işleyişi ve Bilgisayar mühendisliğinin sorumluluk alanları hakkında bilgi edinir."
+  ]
+ }
+]

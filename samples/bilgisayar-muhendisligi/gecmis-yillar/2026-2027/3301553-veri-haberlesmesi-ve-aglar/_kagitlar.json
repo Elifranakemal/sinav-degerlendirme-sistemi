@@ -1,0 +1,61 @@
+{
+ "code": "3301553",
+ "year": "2026-2027",
+ "exams": {
+  "Midterm": {
+   "file": "veri-haberlesmesi-ve-aglar_vize_A_soru-kagidi.docx",
+   "codes": [
+    "VHA-OC1-26V1",
+    "VHA-OC1-26V2",
+    "VHA-OC1-26V3",
+    "VHA-OC1-26V4",
+    "VHA-OC1-1",
+    "VHA-OC2-3",
+    "VHA-OC2-26V7",
+    "VHA-OC2-26V8",
+    "VHA-OC2-26V9",
+    "VHA-OC2-26V10",
+    "VHA-OC3-26V11",
+    "VHA-OC3-26V12",
+    "VHA-OC3-26V13",
+    "VHA-OC3-26V14",
+    "VHA-OC3-3",
+    "VHA-OC4-3",
+    "VHA-OC4-1",
+    "VHA-OC4-26V18",
+    "VHA-OC4-26V19",
+    "VHA-OC4-2"
+   ]
+  },
+  "Final": {
+   "file": "veri-haberlesmesi-ve-aglar_final_A_soru-kagidi.docx",
+   "codes": [
+    "VHA-OC1-3",
+    "VHA-OC1-26F2",
+    "VHA-OC1-26F3",
+    "VHA-OC1-26F4",
+    "VHA-OC2-26F5",
+    "VHA-OC2-1",
+    "VHA-OC2-2",
+    "VHA-OC2-26F8",
+    "VHA-OC3-2",
+    "VHA-OC3-26F10",
+    "VHA-OC3-1",
+    "VHA-OC4-26F12",
+    "VHA-OC4-1",
+    "VHA-OC4-26F14",
+    "VHA-OC4-26F15",
+    "VHA-OC5-26F16",
+    "VHA-OC5-26F17",
+    "VHA-OC5-1",
+    "VHA-OC6-26F19",
+    "VHA-OC6-1",
+    "VHA-OC6-3",
+    "VHA-OC6-26F22",
+    "VHA-OC7-26F23",
+    "VHA-OC7-1",
+    "VHA-OC7-26F25"
+   ]
+  }
+ }
+}

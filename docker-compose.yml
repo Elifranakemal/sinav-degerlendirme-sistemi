@@ -1,0 +1,102 @@
+# Kullanım: .env.example'ı .env olarak kopyalayıp değerleri doldurun, sonra: docker compose up --build
+# Arayüz http://localhost:8080 — ilk açılışta veritabanı kurulur. SEED_DEMO=true ise demo hesaplar ve Bilgisayar Müh. dersleri eklenir;
+# değilse yalnız bir admin açılır (geçici şifresi: docker compose logs api).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sds
+      POSTGRES_DB: sds
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD .env içinde verilmeli}
+    volumes:
+      - sds-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sds -d sds"]
+      interval: 5s
+      retries: 12
+
+  api:
+    build: ./backend
+    environment:
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=sds;Username=sds;Password=${DB_PASSWORD}"
+      Jwt__Key: ${JWT_KEY:?JWT_KEY .env içinde verilmeli (en az 32 karakter)}
+      # Demo hesaplar (Demo123*) ve örnek dersler yalnız sunum/geliştirme için: SEED_DEMO=true. Sunucuda boş bırakın.
+      Seed__Demo: ${SEED_DEMO:-false}
+      # Demo kapalıyken ilk kurulumda açılan tek admin; şifre boşsa rastgele üretilir ve api günlüğüne bir kez yazılır.
+      Admin__Email: ${ADMIN_EMAIL:-admin@selcuk.edu.tr}
+      Admin__Password: ${ADMIN_PASSWORD:-}
+      # E-posta (hesap açma, şifre sıfırlama). Sunumda (SEED_DEMO=true) e-postalar ./mails klasörüne yazılır; sunucuda SMTP zorunludur:
+      # SMTP_HOST boşsa gönderim hata verir ve api günlüğüne uyarı yazılır. APP_URL e-postadaki bağlantıların adresidir (HTTPS'te https://alan-adi).
+      App__Url: ${APP_URL:-http://localhost:8080}
+      Smtp__Host: ${SMTP_HOST:-}
+      Smtp__Port: ${SMTP_PORT:-25}
+      Smtp__Ssl: ${SMTP_SSL:-false}
+      Smtp__User: ${SMTP_USER:-}
+      Smtp__Password: ${SMTP_PASSWORD:-}
+      Smtp__From: ${SMTP_FROM:-sds@selcuk.edu.tr}
+      # nginx'in X-Forwarded-For başlığından gerçek istemci IP'si (deneme sınırı IP başına çalışsın).
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      # Yapay zekâ önerileri (Google Gemini, ücretsiz katman). Boşsa öneri düğmesi "anahtar tanımlı değil" der; geri kalan her şey çalışır.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      Ai__Model: ${AI_MODEL:-gemini-flash-lite-latest}
+      # Asıl model yoğunken (kota/5xx) geçilen yedek model.
+      Ai__FallbackModel: ${AI_FALLBACK_MODEL:-gemini-3.6-flash}
+      Ai__WriterModel: ${AI_WRITER_MODEL:-gemini-3.6-flash}
+      # Kurumsal kimlik doğrulama (OpenID Connect). SSO_AUTHORITY boşsa kapalıdır; e-posta + şifre girişi her durumda çalışır.
+      Sso__Authority: ${SSO_AUTHORITY:-}
+      Sso__ClientId: ${SSO_CLIENT_ID:-}
+      Sso__ClientSecret: ${SSO_CLIENT_SECRET:-}
+      Sso__DisplayName: ${SSO_DISPLAY_NAME:-Selçuk Kurumsal Hesabıyla Giriş}
+      Sso__AllowedDomains: ${SSO_ALLOWED_DOMAINS:-selcuk.edu.tr}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Otomatik veritabanı yedeği: açılışta ve her BACKUP_INTERVAL_HOURS saatte bir ./backups/sds-YYYYMMDD-HHMM.dump
+  # (pg_dump özel biçim). BACKUP_KEEP_DAYS günden eski yedekler silinir. Geri yükleme: backups/README.md.
+  backup:
+    image: postgres:16-alpine
+    environment:
+      PGHOST: db
+      PGUSER: sds
+      PGDATABASE: sds
+      PGPASSWORD: ${DB_PASSWORD}
+      KEEP_DAYS: ${BACKUP_KEEP_DAYS:-30}
+      INTERVAL_HOURS: ${BACKUP_INTERVAL_HOURS:-24}
+      # Doluysa yedek AES-256 ile şifrelenir (sds-*.dump.enc); parolayı yedeklerden ayrı saklayın, kaybolursa yedek açılamaz.
+      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:-}
+    volumes:
+      - ./backups:/backups
+      # Her yedeğin ikinci kopyası: BACKUP_COPY_DIR'i başka bir diske/ağ paylaşımına (sunucudan bağımsız yere) yönlendirin.
+      - ${BACKUP_COPY_DIR:-./backups/kopya}:/kopya
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        [ -n "$$BACKUP_PASSPHRASE" ] && { apk add --no-cache openssl >/dev/null || echo "openssl kurulamadı; yedekler şifrelenemez" >&2; }
+        while true; do
+          f=/backups/sds-$$(date +%Y%m%d-%H%M).dump
+          if pg_dump -Fc -f "$$f.tmp"; then
+            if [ -n "$$BACKUP_PASSPHRASE" ]; then
+              f="$$f.enc"
+              if openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:BACKUP_PASSPHRASE -in "$${f%.enc}.tmp" -out "$$f"; then rm -f "$${f%.enc}.tmp"; else rm -f "$${f%.enc}.tmp" "$$f"; echo "YEDEK ŞİFRELENEMEDİ" >&2; f=; fi
+            else mv "$$f.tmp" "$$f"; fi
+            if [ -n "$$f" ]; then echo "yedek alındı: $$f"; cp "$$f" /kopya/ || echo "KOPYA ALINAMADI" >&2; fi
+          else rm -f "$$f.tmp"; echo "YEDEK ALINAMADI" >&2; fi
+          find /backups /kopya -name 'sds-*.dump*' -mtime +$$KEEP_DAYS -delete
+          sleep $$(( INTERVAL_HOURS * 3600 ))
+        done
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  sds-pg:

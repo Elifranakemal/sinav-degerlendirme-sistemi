@@ -1,0 +1,17 @@
+000000000           A                     EECBADCCEBADCAEDBCCDABAEC                                                                           
+000000000           B                     AEDBCCDABAECAEECBADCCEBAD                                                                          
+193301103         1 AMEHMET AK            CEABCCDABAECAEECBEEBABDCA                                                                           
+203311026         1 ABAYRAM KART          BEABBCCDABAECAEECBEAABCEE                                                                           
+213301114         1 ABERKAY TEMA          CEABDACCEBADCAEDBCCDABAEC                                                                           
+233311060         1 BMEHMET ALİ YÜREK     DABADCAABCCDABAECAEECBADC                                                                           
+233301023         1 BOĞUZ HAN META        CBCCDABAECAEECBBCEAACEBDD                                                                           
+223311045         1 ABETÜL AVAN           ADABDACBBEBCCAEBCCEBBACDE                                                                           
+213311136         1 BEFE TAŞÇILAR         DBCCDABAECAEECBDCEEBAEBDE                                                                           
+223301010         1 BTAHA YILMAZ CAMCI    DACDBCCDABAECAEECBBAEDCCA                                                                           
+2133110 2         1 BAHMET MEHMET         AECAEECBBAEDCCACCEECABBDD                                                                           
+193301061         1 AAHMET BERAT TAKA     CEABDACBEBBDBABDCECAADDCE                                                                           
+223311073         1 BZEYNEP CANERİ        DACDDAAEDCBBBCCBDCEAADEEE                                                                           
+223301027         1 AİSMAİL HAYTA         CEABDACBEADBCDABCEAAAEBDE                                                                           
+213301021         1 BAYŞENUR NİCE         DAECAEECBBAEDCCAEEBAABDDA                                                                           
+193311035         1 AALİ CAN DEM          CEABDAECAEECBBAEDCCAADCEE                                                                           
+203301046         1 BDENİZ CANDENİZCİ     AEDBCCDABAECAEECBADAAABBC

@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+/* SDS tasarım dili: açık gri zemin, beyaz kartlar, Selçuk sarısı vurgu. */
+@theme {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --color-page: #f2f2f2;
+  --color-brand: #ffd600;
+  --color-brand-dark: #f5c400;
+  --color-brand-soft: #fffbe6;
+  --color-cta: #ffb800;
+  --color-ok: #00c853;
+  --color-ink: #1f2937;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Yazdır: indirilen PDF/Word ile aynı görünüm (sarı bant, sarı çizgili başlıklar, renkli grafikler). */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: white;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body::before {
+    content: 'Sınav Başarısı Analiz ve Değerlendirme Sistemi';
+    display: block;
+    margin-bottom: 8px;
+    padding: 6px 12px;
+    background: var(--color-brand);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  main {
+    padding: 0 !important;
+  }
+  section h2 {
+    border-left: 4px solid var(--color-brand);
+    padding-left: 8px;
+  }
+  /* Kaydırılabilir listeler kâğıtta kesilmesin: tamamı basılır. */
+  [class*='max-h-'],
+  .overflow-auto,
+  .overflow-y-auto {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  thead {
+    display: table-header-group;
+  }
+  tr,
+  svg,
+  .recharts-wrapper {
+    break-inside: avoid;
+  }
+}

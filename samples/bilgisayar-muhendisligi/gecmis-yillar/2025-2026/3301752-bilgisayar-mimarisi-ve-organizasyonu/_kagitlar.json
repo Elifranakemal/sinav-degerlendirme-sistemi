@@ -1,0 +1,61 @@
+{
+ "code": "3301752",
+ "year": "2025-2026",
+ "exams": {
+  "Midterm": {
+   "file": "bilgisayar-mimarisi-ve-organizasyonu_vize_A_soru-kagidi.docx",
+   "codes": [
+    "BMO-OC1-25V1",
+    "BMO-OC1-25V2",
+    "BMO-OC1-25V3",
+    "BMO-OC1-1",
+    "BMO-OC1-25V5",
+    "BMO-OC2-25V6",
+    "BMO-OC2-3",
+    "BMO-OC2-1",
+    "BMO-OC2-2",
+    "BMO-OC2-25V10",
+    "BMO-OC3-2",
+    "BMO-OC3-1",
+    "BMO-OC3-25V13",
+    "BMO-OC3-25V14",
+    "BMO-OC3-25V15",
+    "BMO-OC4-1",
+    "BMO-OC4-2",
+    "BMO-OC4-25V18",
+    "BMO-OC4-3",
+    "BMO-OC4-25V20"
+   ]
+  },
+  "Final": {
+   "file": "bilgisayar-mimarisi-ve-organizasyonu_final_A_soru-kagidi.docx",
+   "codes": [
+    "BMO-OC1-25F1",
+    "BMO-OC1-2",
+    "BMO-OC1-3",
+    "BMO-OC1-25F4",
+    "BMO-OC2-25F5",
+    "BMO-OC2-25F6",
+    "BMO-OC2-1",
+    "BMO-OC2-25F8",
+    "BMO-OC3-3",
+    "BMO-OC3-2",
+    "BMO-OC3-1",
+    "BMO-OC4-3",
+    "BMO-OC4-25F13",
+    "BMO-OC4-25F14",
+    "BMO-OC4-1",
+    "BMO-OC5-2",
+    "BMO-OC5-25F17",
+    "BMO-OC5-25F18",
+    "BMO-OC6-1",
+    "BMO-OC6-25F20",
+    "BMO-OC6-3",
+    "BMO-OC6-25F22",
+    "BMO-OC7-1",
+    "BMO-OC7-3",
+    "BMO-OC7-25F25"
+   ]
+  }
+ }
+}

@@ -1,0 +1,68 @@
+000000000         V ACEVAP A              BDACEBADCE                                                                                          
+000000000         V BCEVAP B              CBEDACBEAD                                                                                          
+233301501         V AKEREM YILDIZ         CDEAEBBDCB                                                                                          
+233301502         V BNAZLI KILIÇ          CDACAC B C                                                                                          
+233301503         V AÇAÐRI ÞAHÝN          ACA BBCDBA                                                                                          
+233301504         V BKEREM ÖZKAN          CDECAC D A                                                                                          
+233301505         V ACEREN ÜNAL           CDCABEA CD                                                                                          
+233301506         V BYÝÐÝT ASLAN          *BEDACBECD                                                                                          
+233301507         V AÞEYMA DEMÝR          BDACCBDACE                                                                                          
+233301508         V BMUSTAFA DOÐAN        C EEACEA                                                                                            
+233301509         V AMEHMET DEMÝR         EEA DBDDCA                                                                                          
+233301510         V BNAZLI ÇELÝK          DCCEACBEAD                                                                                          
+233301511         V AAYÞE YILDIZ          BDACABEDCE                                                                                          
+233301512         V BMUSTAFA ÖZTÜRK       CCEDAEB AA                                                                                          
+233301514         V BAHMET ÖZDEMÝR         BCAACDECD                                                                                          
+233301515         V AUMUT DOÐAN           AEA EDCDCE                                                                                          
+233301516         V BBÜÞRA ÇELÝK          CDAEBDBDAD                                                                                          
+233301517         V AÝBRAHÝM ÖZDEMÝR      ADAEBBEECE                                                                                          
+233301518         V BCEREN YILMAZ         AECBE EAC                                                                                           
+233301519         V AÇAÐRI ÖZDEMÝR        BDCCDBADCC                                                                                          
+233301520         V BZEYNEP ÇETÝN         CBADACBEAD                                                                                          
+233301921         V ABURAK ÇELÝK          CDEAD ABCA                                                                                          
+233301522         V BELÝF YILDIZ          CCEDACBEAC                                                                                          
+233301523         V AYÝÐÝT KURT           DDACEEADCB                                                                                          
+233301524         V BOÐUZ GÜNEÞ           E E DCBBAD                                                                                          
+233301525         V AKEREM KOÇ            BDAAEBEECC                                                                                          
+233301526         V BYÝÐÝT ARSLAN         CEBCECB AA                                                                                          
+233301527         V AAHMET ÖZKAN          BDACEBBDCE                                                                                          
+233301528         V BMUSTAFA ÇELÝK        BCDAACADAD                                                                                          
+233301529         V AMUSTAFA AYDIN        BDACCBBDCE                                                                                          
+233301530         V BÝBRAHÝM DOÐAN        CBEDACBEAD                                                                                          
+233301531         V AAYÞE KURT            BABACEEBCA                                                                                          
+233301532         V BELÝF DEMÝR           CCADACBEAD                                                                                          
+233301533         V AÖZGE ARSLAN          ACACABADCE                                                                                          
+233301534         V BGÜLÞEN YILDIZ        ABEAAC AC                                                                                           
+233301535         V AFATMA YILDIZ         BDAEABADCE                                                                                          
+233301536         V BAHMET KOÇ            CEEDACBBAD                                                                                          
+233301537         V AÇAÐRI ÜNAL           BDACEBADCE                                                                                          
+233301538         V BZEYNEP ARSLAN        DBECACBEDD                                                                                          
+233301539         V AAYÞE KOÇ             DCAABDBACA                                                                                          
+233301540         V BNAZLI KOÇ            DCCDACBEBB                                                                                          
+233301541         V ABURAK AYDIN          CACABADAC                                                                                           
+233301543         V AZEYNEP ÞAHÝN         CDACEBAECD                                                                                          
+233301544         V BAYÞE ÖZTÜRK          C DDACBEAD                                                                                          
+233301545         V AAHMET KILIÇ          DDACEBEDCE                                                                                          
+233301546         V BMUSTAFA KILIÇ        C EE DCECD                                                                                          
+233301547         V AOÐUZ ÜNAL            BDAACBADCE                                                                                          
+233301548         V BBURAK ÜNAL           CBBDACBE E                                                                                          
+233301549         V ANAZLI DOÐAN          ECABADBACC                                                                                          
+233301550         V BÖZGE ÇETÝN           CECD CEC A                                                                                          
+233301551         V AEMRE YILDIZ          ABACEBCECB                                                                                          
+233301552         V BBÜÞRA ÜNAL           CBEDACBEAD                                                                                          
+233301553         V ANAZLI ÖZKAN          BDACEBABCE                                                                                          
+233301554         V BOÐUZ AYDIN           CEEDACBBCD                                                                                          
+233301555         V AYÝÐÝT DOÐAN          BEACDBBDCA                                                                                          
+233301556         V BMERVE ASLAN          CE EACBEAB                                                                                          
+233301557         V AGÜLÞEN ASLAN         BBACEACBCC                                                                                          
+233301558         V BZEYNEP DEMÝR         CBBDDDABAA                                                                                          
+233301559         V AMUSTAFA YILDIZ       DDDAEBAD A                                                                                          
+233301560         V BELÝF KILIÇ           CEE ACBDAD                                                                                          
+233301561         V AGÜLÞEN KILIÇ         BDACEBADCE                                                                                          
+233301562         V BNAZLI ASLAN          EEECACBEED                                                                                          
+233301563         V AMUSTAFA ÖZDEMÝR      ABCAE C CE                                                                                          
+233301564         V BMERVE DEMÝR          CBADACBEAD                                                                                          
+233301565         V ACEREN ÞÝMÞEK         BDACBB ABE                                                                                          
+233301566         V BGÜLÞEN KOÇ           E BD CBCAD                                                                                          
+233301567         V AAYÞE GÜNEÞ           BDACCBADCD                                                                                          
+233301568         V BEMRE ÞÝMÞEK          DCEDBCBBED                                                                                          

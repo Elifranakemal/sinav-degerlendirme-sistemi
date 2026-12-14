@@ -1,0 +1,61 @@
+{
+ "code": "3301552",
+ "year": "2021-2022",
+ "exams": {
+  "Midterm": {
+   "file": "programlama-dili-3_vize_A_soru-kagidi.docx",
+   "codes": [
+    "PD3-OC1-21V1",
+    "PD3-OC1-21V2",
+    "PD3-OC1-21V3",
+    "PD3-OC1-21V4",
+    "PD3-OC2-2",
+    "PD3-OC2-21V6",
+    "PD3-OC2-21V7",
+    "PD3-OC2-21V8",
+    "PD3-OC3-1",
+    "PD3-OC3-21V10",
+    "PD3-OC3-21V11",
+    "PD3-OC3-21V12",
+    "PD3-OC4-21V13",
+    "PD3-OC4-2",
+    "PD3-OC4-1",
+    "PD3-OC4-21V16",
+    "PD3-OC5-21V17",
+    "PD3-OC5-3",
+    "PD3-OC5-1",
+    "PD3-OC5-21V20"
+   ]
+  },
+  "Final": {
+   "file": "programlama-dili-3_final_A_soru-kagidi.docx",
+   "codes": [
+    "PD3-OC1-3",
+    "PD3-OC1-1",
+    "PD3-OC1-21F3",
+    "PD3-OC2-2",
+    "PD3-OC2-21F5",
+    "PD3-OC3-21F6",
+    "PD3-OC3-21F7",
+    "PD3-OC3-2",
+    "PD3-OC4-2",
+    "PD3-OC4-21F10",
+    "PD3-OC5-1",
+    "PD3-OC5-21F12",
+    "PD3-OC5-2",
+    "PD3-OC6-2",
+    "PD3-OC6-21F15",
+    "PD3-OC7-21F16",
+    "PD3-OC7-3",
+    "PD3-OC7-1",
+    "PD3-OC8-3",
+    "PD3-OC8-21F20",
+    "PD3-OC9-1",
+    "PD3-OC9-21F22",
+    "PD3-OC9-21F23",
+    "PD3-OC10-3",
+    "PD3-OC10-21F25"
+   ]
+  }
+ }
+}

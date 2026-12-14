@@ -1,0 +1,61 @@
+{
+ "code": "3301651",
+ "year": "2021-2022",
+ "exams": {
+  "Midterm": {
+   "file": "yapay-zeka_vize_A_soru-kagidi.docx",
+   "codes": [
+    "YZ-OC1-1",
+    "YZ-OC1-2",
+    "YZ-OC1-21V3",
+    "YZ-OC1-21V4",
+    "YZ-OC2-21V5",
+    "YZ-OC2-1",
+    "YZ-OC2-21V7",
+    "YZ-OC2-2",
+    "YZ-OC3-1",
+    "YZ-OC3-2",
+    "YZ-OC3-21V11",
+    "YZ-OC3-21V12",
+    "YZ-OC4-2",
+    "YZ-OC4-21V14",
+    "YZ-OC4-3",
+    "YZ-OC4-21V16",
+    "YZ-OC5-21V17",
+    "YZ-OC5-1",
+    "YZ-OC5-3",
+    "YZ-OC5-21V20"
+   ]
+  },
+  "Final": {
+   "file": "yapay-zeka_final_A_soru-kagidi.docx",
+   "codes": [
+    "YZ-OC1-3",
+    "YZ-OC1-2",
+    "YZ-OC1-21F3",
+    "YZ-OC2-2",
+    "YZ-OC2-21F5",
+    "YZ-OC3-21F6",
+    "YZ-OC3-1",
+    "YZ-OC3-3",
+    "YZ-OC4-1",
+    "YZ-OC4-2",
+    "YZ-OC5-21F11",
+    "YZ-OC5-21F12",
+    "YZ-OC5-21F13",
+    "YZ-OC6-2",
+    "YZ-OC6-1",
+    "YZ-OC7-21F16",
+    "YZ-OC7-2",
+    "YZ-OC7-21F18",
+    "YZ-OC8-2",
+    "YZ-OC8-21F20",
+    "YZ-OC9-2",
+    "YZ-OC9-21F22",
+    "YZ-OC9-1",
+    "YZ-OC10-2",
+    "YZ-OC10-21F25"
+   ]
+  }
+ }
+}

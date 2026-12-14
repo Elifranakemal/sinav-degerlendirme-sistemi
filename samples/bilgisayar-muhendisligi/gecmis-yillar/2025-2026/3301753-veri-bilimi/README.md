@@ -1,0 +1,3 @@
+# 3301753 VERİ BİLİMİ — 2025-2026
+
+Geçmiş yıl verisi (vize + final, tek kitapçık). Optik düzeni: **Eski örnek düzen (örnek.txt)** (sütunlar: ad 0-12, tür 13, no 14-22, kitapçık 23, cevap 24+).

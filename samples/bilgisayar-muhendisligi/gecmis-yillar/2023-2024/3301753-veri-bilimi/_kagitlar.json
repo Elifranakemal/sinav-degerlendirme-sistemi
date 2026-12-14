@@ -1,0 +1,61 @@
+{
+ "code": "3301753",
+ "year": "2023-2024",
+ "exams": {
+  "Midterm": {
+   "file": "veri-bilimi_vize_A_soru-kagidi.docx",
+   "codes": [
+    "VB-OC1-3",
+    "VB-OC1-23V2",
+    "VB-OC1-23V3",
+    "VB-OC1-23V4",
+    "VB-OC1-2",
+    "VB-OC1-23V6",
+    "VB-OC1-23V7",
+    "VB-OC2-23V8",
+    "VB-OC2-1",
+    "VB-OC2-23V10",
+    "VB-OC2-2",
+    "VB-OC2-23V12",
+    "VB-OC2-23V13",
+    "VB-OC2-23V14",
+    "VB-OC3-3",
+    "VB-OC3-2",
+    "VB-OC3-1",
+    "VB-OC3-23V18",
+    "VB-OC3-23V19",
+    "VB-OC3-23V20"
+   ]
+  },
+  "Final": {
+   "file": "veri-bilimi_final_A_soru-kagidi.docx",
+   "codes": [
+    "VB-OC1-23F1",
+    "VB-OC1-23F2",
+    "VB-OC1-23F3",
+    "VB-OC1-2",
+    "VB-OC1-1",
+    "VB-OC2-23F6",
+    "VB-OC2-23F7",
+    "VB-OC2-3",
+    "VB-OC2-1",
+    "VB-OC2-23F10",
+    "VB-OC3-2",
+    "VB-OC3-23F12",
+    "VB-OC3-3",
+    "VB-OC3-23F14",
+    "VB-OC3-23F15",
+    "VB-OC4-1",
+    "VB-OC4-23F17",
+    "VB-OC4-2",
+    "VB-OC4-23F19",
+    "VB-OC4-23F20",
+    "VB-OC5-23F21",
+    "VB-OC5-23F22",
+    "VB-OC5-3",
+    "VB-OC5-23F24",
+    "VB-OC5-23F25"
+   ]
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "code": "3301753",
+ "year": "2022-2023",
+ "exams": {
+  "Midterm": {
+   "file": "veri-bilimi_vize_A_soru-kagidi.docx",
+   "codes": [
+    "VB-OC1-3",
+    "VB-OC1-2",
+    "VB-OC1-22V3",
+    "VB-OC1-22V4",
+    "VB-OC1-22V5",
+    "VB-OC1-22V6",
+    "VB-OC1-22V7",
+    "VB-OC2-3",
+    "VB-OC2-22V9",
+    "VB-OC2-22V10",
+    "VB-OC2-22V11",
+    "VB-OC2-22V12",
+    "VB-OC2-22V13",
+    "VB-OC2-22V14",
+    "VB-OC3-2",
+    "VB-OC3-22V16",
+    "VB-OC3-22V17",
+    "VB-OC3-22V18",
+    "VB-OC3-22V19",
+    "VB-OC3-3"
+   ]
+  },
+  "Final": {
+   "file": "veri-bilimi_final_A_soru-kagidi.docx",
+   "codes": [
+    "VB-OC1-22F1",
+    "VB-OC1-22F2",
+    "VB-OC1-1",
+    "VB-OC1-2",
+    "VB-OC1-3",
+    "VB-OC2-22F6",
+    "VB-OC2-2",
+    "VB-OC2-22F8",
+    "VB-OC2-22F9",
+    "VB-OC2-22F10",
+    "VB-OC3-22F11",
+    "VB-OC3-22F12",
+    "VB-OC3-3",
+    "VB-OC3-2",
+    "VB-OC3-1",
+    "VB-OC4-3",
+    "VB-OC4-1",
+    "VB-OC4-22F18",
+    "VB-OC4-2",
+    "VB-OC4-22F20",
+    "VB-OC5-3",
+    "VB-OC5-22F22",
+    "VB-OC5-22F23",
+    "VB-OC5-1",
+    "VB-OC5-2"
+   ]
+  }
+ }
+}
