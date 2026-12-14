@@ -40,7 +40,7 @@ export default function DashboardPage() {
       ) : (
         <>
           {active.length === 0 ? (
-            <p className="py-16 text-center text-gray-500">Bu akademik yılda dersiniz yok. Sağ alttaki butonla ders açma talebi gönderebilirsiniz.</p>
+            <p className="py-16 text-center text-gray-500">Bu akademik yılda dersiniz yok. Sağ alttaki butonla ders ekleyebilirsiniz.</p>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{active.map((c) => <CourseCard key={c.id} c={c} />)}</div>
           )}
