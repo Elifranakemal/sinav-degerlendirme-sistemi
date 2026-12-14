@@ -11,7 +11,7 @@ namespace Sds.Api.Controllers;
 
 [ApiController]
 [Route("api/auth")]
-public class AuthController(AccountService accounts, IOptions<SsoOptions> ssoOptions) : ControllerBase
+public class AuthController(AccountService accounts, IOptions<SsoOptions> ssoOptions, MailService mail) : ControllerBase
 {
     [HttpPost("login")]
     [EnableRateLimiting("login")]
@@ -19,9 +19,9 @@ public class AuthController(AccountService accounts, IOptions<SsoOptions> ssoOpt
 
     // ---------- Kurumsal kimlik doğrulama (OpenID Connect) ----------
 
-    /// <summary>Giriş ekranı için: kurumsal giriş açık mı, düğmede ne yazsın.</summary>
+    /// <summary>Giriş ekranı için: kurumsal giriş açık mı, düğmede ne yazsın; e-posta kapalıysa şifre yenileme yalnız onaylı yoldan.</summary>
     [HttpGet("sso/config")]
-    public object SsoConfig() => new { enabled = ssoOptions.Value.Enabled, displayName = ssoOptions.Value.DisplayName };
+    public object SsoConfig() => new { enabled = ssoOptions.Value.Enabled, displayName = ssoOptions.Value.DisplayName, mail = mail.Enabled };
 
     /// <summary>Kurumun giriş sayfasına yönlendirir.</summary>
     [HttpGet("sso")]

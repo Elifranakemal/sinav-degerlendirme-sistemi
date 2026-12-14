@@ -15,7 +15,7 @@ export default function LoginPage() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [forgot, setForgot] = useState(false)
-  const sso = useQuery({ queryKey: ['sso-config'], queryFn: () => api.get<{ enabled: boolean; displayName: string }>('/auth/sso/config'), staleTime: Infinity })
+  const sso = useQuery({ queryKey: ['sso-config'], queryFn: () => api.get<{ enabled: boolean; displayName: string; mail?: boolean }>('/auth/sso/config'), staleTime: Infinity })
   // Kurumsal girişten dönüş: #sso=<jwt> ya da #sso-hata=<mesaj>. Parça sunucuya gitmez; okununca adresten silinir.
   const [ssoBusy, setSsoBusy] = useState(() => window.location.hash.startsWith('#sso='))
   useEffect(() => {
@@ -100,13 +100,14 @@ export default function LoginPage() {
           KVKK Aydınlatma Metni
         </Link>
       </p>
-      {forgot && <ForgotModal initialEmail={email} onClose={() => setForgot(false)} />}
+      {forgot && <ForgotModal initialEmail={email} mailEnabled={sso.data?.mail !== false} onClose={() => setForgot(false)} />}
     </div>
   )
 }
 
-function ForgotModal({ initialEmail, onClose }: { initialEmail: string; onClose: () => void }) {
-  const [mode, setMode] = useState<'link' | 'approval'>('link')
+function ForgotModal({ initialEmail, mailEnabled, onClose }: { initialEmail: string; mailEnabled: boolean; onClose: () => void }) {
+  // E-posta sunucusu yoksa bağlantı gönderilemez; doğrudan onaylı yol açılır.
+  const [mode, setMode] = useState<'link' | 'approval'>(mailEnabled ? 'link' : 'approval')
   const [email, setEmail] = useState(initialEmail)
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
@@ -156,10 +157,12 @@ function ForgotModal({ initialEmail, onClose }: { initialEmail: string; onClose:
         <Alert kind="success">{done}</Alert>
       ) : (
         <form onSubmit={submit} className="space-y-4">
-          <div className="flex gap-2">
-            {tab('link', 'E-postama bağlantı gönder')}
-            {tab('approval', 'E-postama erişemiyorum')}
-          </div>
+          {mailEnabled && (
+            <div className="flex gap-2">
+              {tab('link', 'E-postama bağlantı gönder')}
+              {tab('approval', 'E-postama erişemiyorum')}
+            </div>
+          )}
           <Input label="E-posta" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           {mode === 'approval' && (
             <>

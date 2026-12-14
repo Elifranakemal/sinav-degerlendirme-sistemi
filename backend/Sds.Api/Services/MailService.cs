@@ -11,13 +11,16 @@ public class MailService(IConfiguration config, ILogger<MailService> log)
     /// <summary>Arayüzün adresi; e-postadaki bağlantılar buna göre kurulur.</summary>
     public string AppUrl => (config["App:Url"] ?? "http://localhost:5173").TrimEnd('/');
 
+    /// <summary>E-posta gerçekten gönderilebilir mi (SMTP tanımlı ya da geliştirme/demo klasörü). Giriş ekranı buna göre şifre yenileme yolunu seçer.</summary>
+    public bool Enabled => !string.IsNullOrEmpty(config["Smtp:Host"]) || config["ASPNETCORE_ENVIRONMENT"] == "Development" || config.GetValue<bool>("Seed:Demo");
+
     public virtual async Task SendAsync(string to, string subject, string body)
     {
         using var msg = new MailMessage(config["Smtp:From"] ?? "sds@selcuk.edu.tr", to, subject, body);
         using var smtp = new SmtpClient();
         var host = config["Smtp:Host"];
         // Üretimde SMTP yoksa e-posta bir klasöre düşer ve kullanıcıya hiç ulaşmaz; "gönderildi" demek yerine hata verilir.
-        if (string.IsNullOrEmpty(host) && config["ASPNETCORE_ENVIRONMENT"] != "Development" && !config.GetValue<bool>("Seed:Demo"))
+        if (!Enabled)
             throw new AppException(StatusCodes.Status503ServiceUnavailable, "E-posta sunucusu tanımlı değil (Smtp__Host); e-posta gönderilemedi. Sistem yöneticisine başvurun.");
         if (string.IsNullOrEmpty(host))
         {
