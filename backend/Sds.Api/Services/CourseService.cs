@@ -279,6 +279,7 @@ public class CourseService(AppDbContext db, AccessService access, AuditService a
         var c = await ResponsibleAsync(id);
         if (!(await AssistantCandidatesAsync(id)).Any(x => x.Id == req.UserId))
             throw AppException.BadRequest("Yardımcı olarak yalnız dersin bölümündeki, henüz atanmamış aktif bir araştırma görevlisi (Arş. Gör.) seçilebilir.");
+        if (Note(req.Note) is null) throw AppException.BadRequest("Yardımcı atamak için gerekçe yazmalısınız.");
         // Onay yok: hoca doğrudan atar, işlem kaydına yazılır.
         c.Assistants.Add(new CourseAssistant { UserId = req.UserId });
         await audit.AddAsync("Yardımcı atandı", c, subject: (await db.Users.FindAsync(req.UserId))!.FullName, reason: Note(req.Note));

@@ -83,7 +83,7 @@ export function Assistants({ courseId, responsible, owner = false, coInstructor 
             value={note}
             onChange={(e) => setNote(e.target.value)}
             maxLength={500}
-            placeholder="Gerekçe (isteğe bağlı) — atama ya da kaldırmayla işlem kayıtlarına yazılır"
+            placeholder="Gerekçe (atamada zorunlu) — işlem kayıtlarına yazılır"
             aria-label="Gerekçe"
             className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm"
           />
@@ -99,7 +99,7 @@ export function Assistants({ courseId, responsible, owner = false, coInstructor 
               <option value="">Bölümünüzden araştırma görevlisi seçin…</option>
               {candidates.data?.map((c) => <option key={c.id} value={c.id}>{c.fullName}</option>)}
             </select>
-            <Button disabled={!pick} loading={add.isPending} onClick={() => add.mutate()}>
+            <Button disabled={!pick || !note.trim()} loading={add.isPending} onClick={() => add.mutate()}>
               <Plus className="size-4" /> Ata
             </Button>
             {candidates.data?.length === 0 && <span className="text-xs text-gray-500">Bölümünüzde atanabilecek araştırma görevlisi yok; sistem yöneticisi hesap açabilir.</span>}

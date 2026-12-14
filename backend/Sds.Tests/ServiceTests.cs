@@ -206,7 +206,7 @@ public sealed class ServiceTests : IDisposable
         Assert.Equal(403, await Status(() => As("ra1").Courses.CreateAsync(new CreateCourseRequest("9999", "DERS", CourseService.CurrentAcademicYear()))));
 
         // Dersin hocası: yardımcısını ikinci sorumlu yapar ve geri alır; araştırma görevlisi olmayanı seçemez, bölüm başkanının atadığını kaldıramaz.
-        await As("i1").Courses.AddAssistantAsync(course, new AddAssistantRequest(ra.Id));
+        await As("i1").Courses.AddAssistantAsync(course, new AddAssistantRequest(ra.Id, "klasik okuma"));
         Assert.Equal(403, await Status(() => As("i1").Courses.AssignCoInstructorAsync(course, new AssignCoInstructorRequest(prof.Id)))); // aynı bölümün öğretim üyesi
         Assert.Equal(404, await Status(() => As("i2").Courses.AssignCoInstructorAsync(course, new AssignCoInstructorRequest(ra.Id)))); // başka dersin hocası dersi görmez
         await As("i1").Courses.AssignCoInstructorAsync(course, new AssignCoInstructorRequest(ra.Id));
@@ -267,6 +267,7 @@ public sealed class ServiceTests : IDisposable
         Assert.Equal(403, await Status(() => As("head1").Courses.AddAssistantAsync(course, new AddAssistantRequest(users["a1"].Id)))); // yalnız sorumlu atar
 
         // Onay talebi yok: hoca doğrudan atar, işlem kaydına yazılır, bölüm başkanı listede görür.
+        Assert.Equal(400, await Status(() => As("i1").Courses.AddAssistantAsync(course, new AddAssistantRequest(users["a1"].Id, "  ")))); // gerekçe zorunlu
         var list = await As("i1").Courses.AddAssistantAsync(course, new AddAssistantRequest(users["a1"].Id, "laboratuvar"));
         Assert.Equal("Arş. Gör. a1", Assert.Single(list).FullName);
         Assert.Equal("Arş. Gör. a1", Assert.Single(await As("head1").Courses.AssistantBoardAsync()).FullName);
