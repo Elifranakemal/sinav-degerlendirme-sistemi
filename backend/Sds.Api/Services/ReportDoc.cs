@@ -46,7 +46,8 @@ public static class ReportStyle
 public record ReportDoc(string Title, List<string[]> Info, List<ReportSection> Sections)
 {
     /// <summary>Rapor tarihi Türkiye saatiyle (Docker/sunucu UTC çalışır). shortcut: sabit UTC+3 (Türkiye'de yaz saati yok), başka ülkede kullanılırsa saat dilimi ayarı gerekir.</summary>
-    public static DateTime Now() => DateTime.UtcNow.AddHours(3);
+    // Türkiye saati; "Utc" etiketi kalırsa tarayıcı JSON'daki "Z" yüzünden bir kez daha +3 ekler.
+    public static DateTime Now() => DateTime.SpecifyKind(DateTime.UtcNow.AddHours(3), DateTimeKind.Unspecified);
 
     public static string F(decimal? d) => d?.ToString("0.##", System.Globalization.CultureInfo.GetCultureInfo("tr-TR")) ?? "-";
 
