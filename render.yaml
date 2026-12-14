@@ -1,0 +1,27 @@
+# Render Blueprint: Dashboard > New > Blueprint > bu depo. Veritabanı Neon'da (ücretsiz, süresi dolmaz).
+# sync:false değerleri Render panelinde elle girilir; depoya hiçbir gizli bilgi yazılmaz.
+services:
+  - type: web
+    name: sinav-degerlendirme
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: ConnectionStrings__Default   # Neon bağlantı adresi (postgresql://...); URL biçimi de kabul edilir
+        sync: false
+      - key: Jwt__Key
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: App__Url                     # ör. https://sinav-degerlendirme.onrender.com
+        sync: false
+      - key: Ai__Model
+        value: gemini-flash-lite-latest
+      - key: Ai__FallbackModel
+        value: gemini-3.6-flash
+      - key: Ai__WriterModel
+        value: gemini-3.6-flash
+      - key: Seed__Demo
+        value: "false"

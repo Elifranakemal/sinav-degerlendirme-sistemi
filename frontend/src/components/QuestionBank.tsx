@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { api, examTypeLabel, type BankQuestion, type ExamDetail } from '../api'
+import { api, examTypeLabel, examTypes, type BankQuestion, type ExamDetail } from '../api'
 import PaperViewer from './PaperViewer'
 import { Alert, Modal, Spinner, errorMessage, fmt } from './ui'
 
@@ -93,9 +93,9 @@ export function QuestionBank({ courseId }: { courseId: number }) {
               <div className="mb-3 flex flex-wrap items-center gap-3 text-sm">
                 <select value={type} onChange={(e) => setType(e.target.value)} className="rounded-lg border border-gray-200 bg-white px-2 py-1.5">
                   <option value="">Tüm sınavlar</option>
-                  {Object.entries(examTypeLabel).map(([k, v]) => (
+                  {examTypes.map((k) => (
                     <option key={k} value={k}>
-                      {v}
+                      {examTypeLabel[k]}
                     </option>
                   ))}
                 </select>

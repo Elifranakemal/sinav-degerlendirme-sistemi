@@ -11,7 +11,7 @@ using Sds.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(Db.ConnectionString(builder.Configuration.GetConnectionString("Default"))));
 builder.Services.AddHttpContextAccessor();
 // Servis katmanı: controller'lar yalnız HTTP'yi servis çağrısına çevirir, iş kuralları burada.
 builder.Services.AddScoped<AuthService>();
@@ -246,6 +246,44 @@ app.Use(async (ctx, next) =>
 app.UseAuthorization();
 app.MapControllers();
 
+// Tek konteynerli kurulum (Render vb.): arayüz derlemesi wwwroot'taysa API onu da sunar; nginx'li docker-compose'da wwwroot yoktur.
+if (Directory.Exists(Path.Combine(app.Environment.ContentRootPath, "wwwroot")))
+{
+    // nginx'teki headers.conf'un karşılığı.
+    app.Use(async (ctx, next) =>
+    {
+        var h = ctx.Response.Headers;
+        h.XContentTypeOptions = "nosniff";
+        h.XFrameOptions = "DENY";
+        h["Referrer-Policy"] = "same-origin";
+        h.StrictTransportSecurity = "max-age=31536000";
+        await next();
+    });
+    var types = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider();
+    types.Mappings[".mjs"] = "text/javascript"; // PDF.js worker'ı modül olarak yüklenir
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        ContentTypeProvider = types,
+        // Vite dosya adları içerik özeti taşır; index.html önbelleklenmez ki güncellemeden sonra eski arayüz kalmasın.
+        OnPrepareResponse = c => c.Context.Response.Headers.CacheControl =
+            c.Context.Request.Path.StartsWithSegments("/assets") ? "public, max-age=31536000, immutable" : "no-cache",
+    });
+    app.MapFallbackToFile("index.html", new StaticFileOptions { OnPrepareResponse = c => c.Context.Response.Headers.CacheControl = "no-cache" });
+}
+
 app.Run();
+
+/// <summary>Barındırma platformları (Neon, Render) bağlantıyı postgres://kullanıcı:şifre@host/db URL'si olarak verir; Npgsql anahtar=değer biçimi ister.</summary>
+public static class Db
+{
+    public static string? ConnectionString(string? cs)
+    {
+        if (cs is null || !(cs.StartsWith("postgres://") || cs.StartsWith("postgresql://"))) return cs;
+        var u = new Uri(cs);
+        var user = u.UserInfo.Split(':', 2);
+        return $"Host={u.Host};Port={(u.Port > 0 ? u.Port : 5432)};Database={u.AbsolutePath.TrimStart('/')};" +
+               $"Username={Uri.UnescapeDataString(user[0])};Password={Uri.UnescapeDataString(user.ElementAtOrDefault(1) ?? "")};SSL Mode=Require";
+    }
+}
 
 public partial class Program;
